@@ -1,0 +1,13 @@
+# Personal working notes
+.notes/
+
+# .NET
+bin/
+obj/
+.vs/
+*.user
+
+# Local SQLite database (created by `dotnet ef database update`)
+*.db
+*.db-shm
+*.db-wal
