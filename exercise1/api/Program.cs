@@ -10,8 +10,16 @@ builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-builder.Services.AddDbContext<StargateContext>(options => 
-    options.UseSqlite(builder.Configuration.GetConnectionString("StarbaseApiDatabase")));
+builder.Services.AddDbContext<StargateContext>(options =>
+{
+    options.UseSqlite(builder.Configuration.GetConnectionString("StarbaseApiDatabase"));
+
+    if (builder.Environment.IsDevelopment())
+    {
+        // Runs when `dotnet ef database update` creates or updates the database.
+        options.UseSeeding((context, _) => SampleData.AddIfEmpty((StargateContext)context));
+    }
+});
 
 builder.Services.AddMediatR(cfg =>
 {
