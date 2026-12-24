@@ -3,14 +3,16 @@ import { Component, inject, input } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { RETIRED } from '../core/career-status';
-import { StargateApi, describeError } from '../core/stargate-api';
+import { lastValue } from '../core/last-value';
+import { LoadError } from '../core/load-error';
+import { StargateApi } from '../core/stargate-api';
 import { StatusBadge } from '../core/status-badge';
 import { AddDutyForm } from './add-duty-form';
 import { DutyTimeline } from './duty-timeline';
 
 @Component({
   selector: 'app-person-page',
-  imports: [AddDutyForm, DatePipe, DutyTimeline, RouterLink, StatusBadge],
+  imports: [AddDutyForm, DatePipe, DutyTimeline, LoadError, RouterLink, StatusBadge],
   templateUrl: './person-page.html',
   styleUrl: './person-page.css',
 })
@@ -25,6 +27,7 @@ export class PersonPage {
     stream: ({ params: name }) => this.api.getCareer(name),
   });
 
+  protected readonly latest = lastValue(this.career);
+
   protected readonly RETIRED = RETIRED;
-  protected readonly describeError = describeError;
 }

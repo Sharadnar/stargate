@@ -1,6 +1,6 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable, map } from 'rxjs';
+import { Observable, catchError, map, of, throwError } from 'rxjs';
 import { CareerResponse, NewDuty, PeopleResponse, Person } from './models';
 
 /** The dev server forwards /api to the Stargate API (see proxy.conf.json). */
@@ -14,8 +14,15 @@ export class StargateApi {
     return this.http.get<PeopleResponse>(`${API}/Person`).pipe(map((response) => response.people));
   }
 
+  /** An unknown name isn't a failure: it gives a response with no person. */
   getCareer(name: string): Observable<CareerResponse> {
-    return this.http.get<CareerResponse>(`${API}/AstronautDuty/${encodeURIComponent(name)}`);
+    return this.http
+      .get<CareerResponse>(`${API}/AstronautDuty/${encodeURIComponent(name)}`)
+      .pipe(
+        catchError((error: HttpErrorResponse) =>
+          error.status === 404 ? of({ person: null }) : throwError(() => error),
+        ),
+      );
   }
 
   addPerson(name: string): Observable<unknown> {

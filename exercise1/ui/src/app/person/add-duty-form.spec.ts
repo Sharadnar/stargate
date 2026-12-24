@@ -1,5 +1,6 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { of } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import { Person } from '../core/models';
 import { StargateApi } from '../core/stargate-api';
 import { AddDutyForm } from './add-duty-form';
@@ -14,7 +15,7 @@ const astronaut: Person = {
 };
 
 describe('AddDutyForm', () => {
-  const addDuty = vi.fn(() => of({}));
+  const addDuty = vi.fn((): Observable<unknown> => of({}));
   let fixture: ComponentFixture<AddDutyForm>;
   let page: HTMLElement;
 
@@ -61,6 +62,22 @@ describe('AddDutyForm', () => {
     await submit();
     expect(page.textContent).toContain('Enter a rank, a duty title and a start date.');
     expect(addDuty).not.toHaveBeenCalled();
+  });
+
+  it("shows the API's reason and keeps the details when it rejects a duty", async () => {
+    const rejection = new HttpErrorResponse({
+      status: 400,
+      error: { message: 'Starts too early.' },
+    });
+    addDuty.mockReturnValueOnce(throwError(() => rejection));
+    await show(astronaut);
+    fill('rank', 'Colonel');
+    fill('title', 'Commander');
+    fill('startDate', '1990-01-01');
+    await submit();
+    expect(page.textContent).toContain('Starts too early.');
+    expect(page.textContent).not.toContain('Duty added');
+    expect(page.querySelector<HTMLInputElement>('[formControlName=rank]')!.value).toBe('Colonel');
   });
 
   it('records a retirement at the current rank', async () => {

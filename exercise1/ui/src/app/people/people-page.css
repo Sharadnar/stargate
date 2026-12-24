@@ -62,10 +62,6 @@ td a::after {
   height: 16rem;
 }
 
-.message button {
-  margin-top: 1rem;
-}
-
 @media (max-width: 40rem) {
   .optional {
     display: none;
