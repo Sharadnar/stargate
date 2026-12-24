@@ -1,0 +1,73 @@
+:host {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  align-items: start;
+  gap: 1rem 2rem;
+}
+
+table {
+  width: 100%;
+  padding: 0;
+  border-spacing: 0;
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: 0.8rem 1.25rem;
+  text-align: left;
+}
+
+th {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+td {
+  border-top: 1px solid var(--line);
+}
+
+/* The name's link covers its whole row, so the row is one large target. */
+tbody tr {
+  position: relative;
+}
+
+tbody tr:hover {
+  background: var(--surface-raised);
+}
+
+td a {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+td a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.tools-placeholder {
+  height: 4.25rem;
+}
+
+.table-placeholder {
+  height: 16rem;
+}
+
+.message button {
+  margin-top: 1rem;
+}
+
+@media (max-width: 40rem) {
+  .optional {
+    display: none;
+  }
+}

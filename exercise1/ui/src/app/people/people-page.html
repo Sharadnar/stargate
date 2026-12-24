@@ -1,0 +1,55 @@
+<h1>People</h1>
+
+@if (people.hasValue()) {
+  <div class="tools">
+    <label class="field">
+      Find a person
+      <input type="search" #searchBox (input)="search.set(searchBox.value)" />
+    </label>
+    <app-add-person-form (added)="people.reload()" />
+  </div>
+
+  @if (matches().length) {
+    <table class="panel">
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col" class="optional">Rank</th>
+          <th scope="col" class="optional">Current duty</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (person of matches(); track person.personId) {
+          <tr>
+            <td>
+              <a [routerLink]="['/people', person.name]">{{ person.name }}</a>
+            </td>
+            <td class="optional">{{ person.currentRank }}</td>
+            <td class="optional">{{ person.currentDutyTitle }}</td>
+            <td><app-status-badge [person]="person" /></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p class="panel message">
+      @if (people.value().length) {
+        No one matches "{{ search() }}".
+      } @else {
+        No people yet. Add the first one above.
+      }
+    </p>
+  }
+} @else if (people.error()) {
+  <div class="panel message" role="alert">
+    <p>{{ describeError(people.error()) }}</p>
+    <button type="button" (click)="people.reload()">Try again</button>
+  </div>
+} @else {
+  <div class="loading" role="status">
+    <span class="visually-hidden">Loading people…</span>
+    <div class="skeleton tools-placeholder"></div>
+    <div class="skeleton table-placeholder"></div>
+  </div>
+}

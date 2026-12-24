@@ -1,0 +1,62 @@
+<a routerLink="/">All people</a>
+
+@if (career.hasValue()) {
+  @if (career.value().person; as person) {
+    <section>
+      <div class="title">
+        <h1>{{ person.name }}</h1>
+        <app-status-badge [person]="person" />
+      </div>
+
+      @if (person.currentDutyTitle) {
+        <dl>
+          <div>
+            <dt>Rank</dt>
+            <dd>{{ person.currentRank }}</dd>
+          </div>
+          @if (person.currentDutyTitle !== RETIRED) {
+            <div>
+              <dt>Current duty</dt>
+              <dd>{{ person.currentDutyTitle }}</dd>
+            </div>
+          }
+          <div>
+            <dt>Career start</dt>
+            <dd>{{ person.careerStartDate | date: 'd MMM y' }}</dd>
+          </div>
+          @if (person.careerEndDate) {
+            <div>
+              <dt>Career end</dt>
+              <dd>{{ person.careerEndDate | date: 'd MMM y' }}</dd>
+            </div>
+          }
+        </dl>
+      } @else {
+        <p class="muted">{{ person.name }} has never held an astronaut duty.</p>
+      }
+    </section>
+
+    <div class="columns">
+      @if (person.currentDutyTitle) {
+        <app-duty-timeline [duties]="career.value().astronautDuties" />
+      }
+      <app-add-duty-form [person]="person" (added)="career.reload()" />
+    </div>
+  } @else {
+    <p class="panel message">There's no one named "{{ name() }}" in the system.</p>
+  }
+} @else if (career.error()) {
+  <div class="panel message" role="alert">
+    <p>{{ describeError(career.error()) }}</p>
+    <button type="button" (click)="career.reload()">Try again</button>
+  </div>
+} @else {
+  <div class="loading" role="status">
+    <span class="visually-hidden">Loading {{ name() }}…</span>
+    <div class="skeleton summary-placeholder"></div>
+    <div class="columns">
+      <div class="skeleton panel-placeholder"></div>
+      <div class="skeleton panel-placeholder"></div>
+    </div>
+  </div>
+}
