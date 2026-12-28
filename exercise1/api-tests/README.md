@@ -15,6 +15,12 @@ dotnet test --settings api-tests/coverage.runsettings --collect "XPlat Code Cove
 - `Support/TestDatabase`: an in-memory SQLite database built from the real migrations, for testing one handler at a time.
 - `Support/StargateApiFactory`: the whole API in memory, for testing over HTTP.
 
+## Writing tests
+
+- Check one thing per line. Save the result of `Assert.Single` in a variable instead of nesting it in another assertion.
+- When something should be rejected, check why: the exact exception or status, and the message. If two causes look the same, also show that the valid version of the request is accepted.
+- Don't rely on "nothing was thrown". Check the result, such as the saved row.
+
 ## Sample data
 
 `SampleData` fills an empty Development database. To start over with it, stop the API, then from `exercise1/api`:

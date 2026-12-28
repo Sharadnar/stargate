@@ -23,14 +23,4 @@ public sealed class CreatePersonTests : IDisposable
         Assert.Equal(person.Id, result.Id);
         Assert.True(result.Success);
     }
-
-    [Fact]
-    public async Task PreProcessor_accepts_a_new_name()
-    {
-        _database.AddPerson("Samantha Carter");
-        using var context = _database.CreateContext();
-
-        await new CreatePersonPreProcessor(context)
-            .Process(new CreatePerson { Name = "Daniel Jackson" }, CancellationToken.None);
-    }
 }

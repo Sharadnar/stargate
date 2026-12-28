@@ -32,7 +32,8 @@ public sealed class EndpointTests : IDisposable
         Assert.Equal(createdBody!.Id, one!.Person!.PersonId);
 
         var all = await _client.GetFromJsonAsync<GetPeopleResult>("/Person");
-        Assert.Equal("Samantha Carter", Assert.Single(all!.People).Name);
+        var person = Assert.Single(all!.People);
+        Assert.Equal("Samantha Carter", person.Name);
     }
 
     [Fact]
@@ -55,15 +56,16 @@ public sealed class EndpointTests : IDisposable
     }
 
     [Theory]
-    [InlineData("/Person", "")]
-    [InlineData("/Person", "{ not json")]
-    [InlineData("/AstronautDuty", "{ not json")]
-    [InlineData("/AstronautDuty", """{ "name": "Samantha Carter", "dutyStartDate": "1999-08-06" }""")]
-    [InlineData("/AstronautDuty", """{ "name": "Samantha Carter", "rank": "Major", "dutyTitle": "Pilot", "dutyStartDate": "soon" }""")]
-    public async Task A_body_that_cannot_be_read_is_a_bad_request(string url, string body)
+    [InlineData("/Person", "", "non-empty request body")]
+    [InlineData("/Person", "{ not json", "invalid start of a property name")]
+    [InlineData("/AstronautDuty", "{ not json", "invalid start of a property name")]
+    [InlineData("/AstronautDuty", """{ "name": "Samantha Carter", "dutyStartDate": "1999-08-06" }""", "missing required properties including: 'rank', 'dutyTitle'")]
+    [InlineData("/AstronautDuty", """{ "name": "Samantha Carter", "rank": "Major", "dutyTitle": "Pilot", "dutyStartDate": "soon" }""", "$.dutyStartDate")]
+    public async Task A_body_that_cannot_be_read_is_a_bad_request(string url, string body, string reason)
     {
         var response = await _client.PostAsync(url, new StringContent(body, Encoding.UTF8, "application/json"));
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Contains(reason, await response.Content.ReadAsStringAsync());
     }
 }

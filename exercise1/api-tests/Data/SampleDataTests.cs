@@ -29,7 +29,8 @@ public sealed class SampleDataTests : IDisposable
 
         SampleData.AddIfEmpty(context);
 
-        Assert.Single(context.People);
+        var person = Assert.Single(context.People);
+        Assert.Equal("Samantha Carter", person.Name);
     }
 
     [Fact]
