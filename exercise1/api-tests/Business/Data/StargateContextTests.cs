@@ -6,7 +6,7 @@ namespace StargateAPI.Tests.Business.Data;
 public sealed class StargateContextTests
 {
     [Fact]
-    public void Migrations_match_the_entities()
+    public void Model_WhenComparedWithMigrations_HasNoPendingChanges()
     {
         using var database = new TestDatabase();
         using var context = database.CreateContext();

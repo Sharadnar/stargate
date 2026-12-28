@@ -11,7 +11,7 @@ public sealed class SampleDataTests : IDisposable
     public void Dispose() => _database.Dispose();
 
     [Fact]
-    public void Loads_everyone_into_an_empty_database_only_once()
+    public void AddIfEmpty_WhenCalledTwice_LoadsEveryoneOnce()
     {
         using var context = _database.CreateContext();
 
@@ -22,7 +22,7 @@ public sealed class SampleDataTests : IDisposable
     }
 
     [Fact]
-    public void Leaves_existing_data_alone()
+    public void AddIfEmpty_WhenDatabaseHasPeople_LeavesThemUnchanged()
     {
         _database.AddPerson("Samantha Carter");
         using var context = _database.CreateContext();
@@ -34,7 +34,7 @@ public sealed class SampleDataTests : IDisposable
     }
 
     [Fact]
-    public void Covers_every_career_status()
+    public void AddIfEmpty_WhenDatabaseIsEmpty_CoversEveryCareerStatus()
     {
         using var context = _database.CreateContext();
         SampleData.AddIfEmpty(context);
@@ -46,7 +46,7 @@ public sealed class SampleDataTests : IDisposable
     }
 
     [Fact]
-    public void Works_out_end_dates_and_details_for_a_whole_career()
+    public void CreatePeople_WhenCareerEndsInRetirement_SetsEndDatesAndDetail()
     {
         var person = SampleData.CreatePeople().Single(person => person.Name == "George Hammond");
 

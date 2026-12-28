@@ -21,7 +21,7 @@ public sealed class AstronautDutyControllerTests : IDisposable
     }
 
     [Fact]
-    public async Task A_new_duty_shows_up_on_the_person()
+    public async Task CreateAstronautDuty_WhenDutyIsNew_UpdatesPersonDetails()
     {
         await _client.PostAsJsonAsync("/Person", "Samantha Carter");
 
@@ -43,7 +43,7 @@ public sealed class AstronautDutyControllerTests : IDisposable
     [InlineData("{ not json", "invalid start of a property name")]
     [InlineData("""{ "name": "Samantha Carter", "dutyStartDate": "1999-08-06" }""", "missing required properties including: 'rank', 'dutyTitle'")]
     [InlineData("""{ "name": "Samantha Carter", "rank": "Major", "dutyTitle": "Pilot", "dutyStartDate": "soon" }""", "$.dutyStartDate")]
-    public async Task A_body_that_cannot_be_read_is_a_bad_request(string body, string reason)
+    public async Task CreateAstronautDuty_WhenBodyIsUnreadable_ReturnsBadRequest(string body, string reason)
     {
         var response = await _client.PostAsync("/AstronautDuty", new StringContent(body, Encoding.UTF8, "application/json"));
 

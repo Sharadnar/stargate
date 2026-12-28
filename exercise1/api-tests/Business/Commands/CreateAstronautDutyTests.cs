@@ -14,7 +14,7 @@ public sealed class CreateAstronautDutyTests : IDisposable
         new() { Name = name, Rank = "Major", DutyTitle = "Mission Specialist", DutyStartDate = startDate };
 
     [Fact]
-    public async Task Handler_saves_the_requested_duty_and_returns_its_id()
+    public async Task Handle_WhenDutyIsNew_SavesDutyAndReturnsId()
     {
         var person = _database.AddPerson("Samantha Carter");
         using var context = _database.CreateContext();
@@ -32,7 +32,7 @@ public sealed class CreateAstronautDutyTests : IDisposable
     }
 
     [Fact]
-    public async Task Handler_saves_dates_without_a_time_of_day()
+    public async Task Handle_WhenStartDateHasTime_SavesDateOnly()
     {
         _database.AddPerson("Samantha Carter");
         using var context = _database.CreateContext();
@@ -48,7 +48,7 @@ public sealed class CreateAstronautDutyTests : IDisposable
     }
 
     [Fact]
-    public async Task Handler_leaves_other_astronauts_alone()
+    public async Task Handle_WhenOtherAstronautsExist_LeavesThemUnchanged()
     {
         _database.AddPerson("Samantha Carter");
         var other = _database.AddAstronaut("Jonas Quinn", "Specialist", "Linguist", new DateTime(1998, 1, 1));
@@ -66,7 +66,7 @@ public sealed class CreateAstronautDutyTests : IDisposable
     }
 
     [Fact]
-    public async Task PreProcessor_rejects_the_same_duty_twice_for_one_person()
+    public async Task Process_WhenDutyIsRepeated_ThrowsBadHttpRequestException()
     {
         var startDate = new DateTime(1999, 8, 6);
         _database.AddAstronaut("Samantha Carter", "Major", "Mission Specialist", startDate);

@@ -10,7 +10,7 @@ public sealed class CreatePersonTests : IDisposable
     public void Dispose() => _database.Dispose();
 
     [Fact]
-    public async Task Handler_saves_the_person_and_returns_their_id()
+    public async Task Handle_WhenNameIsNew_SavesPersonAndReturnsId()
     {
         using var context = _database.CreateContext();
 

@@ -17,6 +17,7 @@ dotnet test --settings api-tests/coverage.runsettings --collect "XPlat Code Cove
 
 ## Writing tests
 
+- Name tests `Method_WhenCondition_Result`, such as `Handle_WhenDutyIsNew_SavesDutyAndReturnsId`.
 - Put tests at the same path as the file they test: `api/Business/Queries/GetPeople.cs` is tested by `Business/Queries/GetPeopleTests.cs`.
 - Test rules and saved data with the handler, and status codes, JSON and registration with the controller.
 - Check one thing per line. Save the result of `Assert.Single` in a variable instead of nesting it in another assertion.
