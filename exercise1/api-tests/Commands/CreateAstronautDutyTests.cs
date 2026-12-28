@@ -41,8 +41,10 @@ public sealed class CreateAstronautDutyTests : IDisposable
             .Handle(Request("Samantha Carter", new DateTime(1999, 8, 6, 14, 30, 0)), CancellationToken.None);
 
         using var saved = _database.CreateContext();
-        Assert.Equal(new DateTime(1999, 8, 6), Assert.Single(saved.AstronautDuties).DutyStartDate);
-        Assert.Equal(new DateTime(1999, 8, 6), Assert.Single(saved.AstronautDetails).CareerStartDate);
+        var duty = Assert.Single(saved.AstronautDuties);
+        Assert.Equal(new DateTime(1999, 8, 6), duty.DutyStartDate);
+        var detail = Assert.Single(saved.AstronautDetails);
+        Assert.Equal(new DateTime(1999, 8, 6), detail.CareerStartDate);
     }
 
     [Fact]
@@ -64,24 +66,20 @@ public sealed class CreateAstronautDutyTests : IDisposable
     }
 
     [Fact]
-    public async Task PreProcessor_accepts_a_new_duty_for_a_known_person()
-    {
-        _database.AddPerson("Samantha Carter");
-        using var context = _database.CreateContext();
-
-        await new CreateAstronautDutyPreProcessor(context)
-            .Process(Request("Samantha Carter", new DateTime(1999, 8, 6)), CancellationToken.None);
-    }
-
-    [Fact]
     public async Task PreProcessor_rejects_the_same_duty_twice_for_one_person()
     {
         var startDate = new DateTime(1999, 8, 6);
         _database.AddAstronaut("Samantha Carter", "Major", "Mission Specialist", startDate);
         using var context = _database.CreateContext();
+        var preProcessor = new CreateAstronautDutyPreProcessor(context);
 
-        await Assert.ThrowsAnyAsync<BadHttpRequestException>(() =>
-            new CreateAstronautDutyPreProcessor(context)
-                .Process(Request("Samantha Carter", startDate), CancellationToken.None));
+        var sameDuty = await Record.ExceptionAsync(() =>
+            preProcessor.Process(Request("Samantha Carter", startDate), CancellationToken.None));
+        var nextDay = await Record.ExceptionAsync(() =>
+            preProcessor.Process(Request("Samantha Carter", startDate.AddDays(1)), CancellationToken.None));
+
+        // An unknown person gives the same error, so the next day shows that the repeat is what was rejected.
+        Assert.IsType<BadHttpRequestException>(sameDuty);
+        Assert.Null(nextDay);
     }
 }
