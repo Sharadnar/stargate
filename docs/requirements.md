@@ -2,7 +2,7 @@
 
 The Astronaut Career Tracking System (ACTS) keeps a record of people and the duties they have held as astronauts.
 
-This document has the requirements twice: a [short list](#short-list) to read, and [detailed statements](#detailed-requirements) to build and test against. Some behavior came from [decisions](#decisions) the original requirements left open, and some is [still open](#open-decisions).
+This document has the requirements twice: a [short list](#short-list) to read, and [detailed statements](#detailed-requirements) to build and test against. Where the original requirements left a question open, the answer is under [decisions](#decisions).
 
 ## Short list
 
@@ -154,7 +154,4 @@ Each statement describes one behavior that can be tested. "Shall" marks what the
 - **Q6** Does "Retired" count as "RETIRED"? **Yes.** Otherwise different capitals would leave a retired person active. *(DUTY-5.5)*
 - **Q7** Is "add/update a person" one operation that does either, or two? **Two.** The name is the only field, so an update is a rename. A combined operation would turn a mistyped name into a new person. *(PER-2.1, PER-3.1, PER-4.2)*
 - **Q8** Is there a longest allowed name, rank or title? **Yes.** 200 characters for a name, and 100 for a rank or title. The original requirements give no limits, so these are generous ones. *(SAFE-1.5)*
-
-## Open decisions
-
-- **Q9** Which time zone decides today's date? UTC is assumed for now. *(Affects DUTY-1.5)*
+- **Q9** Which time zone decides today's date? **UTC.** The answer doesn't depend on where the server runs. In time zones ahead of UTC, a duty starting today is rejected until UTC reaches that date. Handling local dates is a later improvement. *(DUTY-1.5)*
