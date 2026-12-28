@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: exercise1
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build
+        run: dotnet build Stargate.slnx
+
+      - name: Test
+        run: >
+          dotnet test Stargate.slnx --no-build
+          --settings api-tests/coverage.runsettings
+          --collect "XPlat Code Coverage"
+          --results-directory coverage
+
+      - name: Report coverage
+        run: |
+          rate=$(grep -oPm1 '<coverage line-rate="\K[0-9.]+' coverage/*/coverage.cobertura.xml)
+          awk -v rate="$rate" 'BEGIN { printf "API line coverage: %.0f%%\n", rate * 100 }' | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # The tests build their own databases, so this checks the documented setup steps.
+      - name: Create the database from scratch
+        working-directory: exercise1/api
+        run: |
+          dotnet tool restore
+          dotnet ef database update --no-build
