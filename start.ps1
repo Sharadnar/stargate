@@ -9,8 +9,10 @@ Swagger: http://localhost:5204/swagger
 $ErrorActionPreference = 'Stop'
 
 $api = Join-Path $PSScriptRoot 'exercise1/api'
+$database = Join-Path $api 'starbase.db'
 
-if (-not (Test-Path (Join-Path $api 'starbase.db'))) {
+# SQLite leaves an empty file behind if the API ever ran without a database.
+if (-not (Test-Path $database) -or (Get-Item $database).Length -eq 0) {
     throw "There is no database yet. In $api, run 'dotnet tool restore', then 'dotnet ef database update'."
 }
 
