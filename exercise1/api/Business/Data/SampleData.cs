@@ -34,11 +34,14 @@ namespace StargateAPI.Business.Data
             CreatePerson("Walter Harriman", ("Airman", "Technician", "1997-07-27"), ("Sergeant", "Gate Operator", "2001-05-04"), ("Chief Master Sergeant", "Gate Operator", "2006-01-01"), ("Chief Master Sergeant", "RETIRED", "2011-01-01")),
             CreatePerson("Janet Fraiser", ("Captain", "Medical Officer", "1997-09-12"), ("Major", "RETIRED", "2004-02-11")),
 
-            // Dates: a one-day duty across a leap day, two people starting the same title on the same day, a future start
+            // Retired, then returned: active again, so no career end date
+            CreatePerson("Jacob Carter", ("Major General", "Commander", "1990-01-15"), ("Major General", "RETIRED", "1996-05-01"), ("Major General", "Liaison", "1998-10-23")),
+
+            // Dates: a one-day duty across a leap day, two people starting the same title on the same day
             CreatePerson("Evan Lorne", ("Captain", "Pilot", "2004-02-28"), ("Captain", "Geologist", "2004-02-29"), ("Major", "Team Leader", "2004-03-01")),
             CreatePerson("Laura Cadman", ("Lieutenant", "Explosives Expert", "2005-08-19")),
             CreatePerson("Aiden Ford", ("Lieutenant", "Explosives Expert", "2005-08-19")),
-            CreatePerson("Rodney McKay", ("Civilian", "Science Officer", "2004-07-16"), ("Civilian", "Chief Scientist", "2040-01-01")),
+            CreatePerson("Rodney McKay", ("Civilian", "Science Officer", "2004-07-16"), ("Civilian", "Chief Scientist", "2006-07-14")),
 
             // Names: apostrophe, accents and hyphen, another alphabet, very long
             CreatePerson("Jack O'Neill", ("Colonel", "Commander", "1997-07-27")),
