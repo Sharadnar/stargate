@@ -17,6 +17,8 @@ dotnet test --settings api-tests/coverage.runsettings --collect "XPlat Code Cove
 
 ## Writing tests
 
+- Put tests at the same path as the file they test: `api/Business/Queries/GetPeople.cs` is tested by `Business/Queries/GetPeopleTests.cs`.
+- Test rules and saved data with the handler, and status codes, JSON and registration with the controller.
 - Check one thing per line. Save the result of `Assert.Single` in a variable instead of nesting it in another assertion.
 - When something should be rejected, check why: the exact exception or status, and the message. If two causes look the same, also show that the valid version of the request is accepted.
 - Don't rely on "nothing was thrown". Check the result, such as the saved row.

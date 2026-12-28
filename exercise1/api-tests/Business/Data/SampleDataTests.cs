@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using StargateAPI.Business.Data;
 using StargateAPI.Tests.Support;
 
-namespace StargateAPI.Tests.Data;
+namespace StargateAPI.Tests.Business.Data;
 
 public sealed class SampleDataTests : IDisposable
 {

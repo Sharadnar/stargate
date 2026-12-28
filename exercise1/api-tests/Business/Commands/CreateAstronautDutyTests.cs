@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Http;
 using StargateAPI.Business.Commands;
 using StargateAPI.Tests.Support;
 
-namespace StargateAPI.Tests.Commands;
+namespace StargateAPI.Tests.Business.Commands;
 
 public sealed class CreateAstronautDutyTests : IDisposable
 {

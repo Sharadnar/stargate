@@ -1,0 +1,38 @@
+using StargateAPI.Business.Data;
+using StargateAPI.Business.Queries;
+using StargateAPI.Tests.Support;
+
+namespace StargateAPI.Tests.Business.Queries;
+
+public sealed class GetPersonByNameTests : IDisposable
+{
+    private readonly TestDatabase _database = new();
+    private readonly StargateContext _context;
+
+    public GetPersonByNameTests() => _context = _database.CreateContext();
+
+    public void Dispose()
+    {
+        _context.Dispose();
+        _database.Dispose();
+    }
+
+    [Fact]
+    public async Task Handler_returns_the_astronaut_details()
+    {
+        var saved = _database.AddAstronaut("Jonas Quinn", "Specialist", "Linguist", new DateTime(2002, 6, 7));
+        _database.AddPerson("Catherine Langford");
+
+        var result = await new GetPersonByNameHandler(_context)
+            .Handle(new GetPersonByName { Name = "Jonas Quinn" }, CancellationToken.None);
+
+        var person = result.Person;
+        Assert.NotNull(person);
+        Assert.Equal(saved.Id, person.PersonId);
+        Assert.Equal("Jonas Quinn", person.Name);
+        Assert.Equal("Specialist", person.CurrentRank);
+        Assert.Equal("Linguist", person.CurrentDutyTitle);
+        Assert.Equal(new DateTime(2002, 6, 7), person.CareerStartDate);
+        Assert.Null(person.CareerEndDate);
+    }
+}

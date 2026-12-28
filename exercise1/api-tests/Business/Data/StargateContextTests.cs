@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using StargateAPI.Tests.Support;
 
-namespace StargateAPI.Tests.Data;
+namespace StargateAPI.Tests.Business.Data;
 
-public sealed class MigrationTests
+public sealed class StargateContextTests
 {
     [Fact]
     public void Migrations_match_the_entities()
