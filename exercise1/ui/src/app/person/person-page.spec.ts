@@ -98,6 +98,7 @@ describe('PersonPage', () => {
     expect(page.querySelector('h1')!.textContent).toContain('George Hammond');
   });
 
+  // Tests UI-2.1
   it("doesn't show the previous person while the next one loads", async () => {
     await show('George Hammond');
     getCareer.mockReturnValue(new Subject());

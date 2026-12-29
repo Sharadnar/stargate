@@ -17,6 +17,7 @@ describe('careerStatus', () => {
     expect(careerStatus(person({ currentDutyTitle: '' }))).toBe('Not an astronaut');
   });
 
+  // Tests DUTY-5.1
   it('separates retired from active', () => {
     expect(careerStatus(person({ currentDutyTitle: RETIRED }))).toBe('Retired');
     expect(careerStatus(person())).toBe('Active');

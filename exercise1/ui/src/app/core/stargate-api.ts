@@ -14,7 +14,7 @@ export class StargateApi {
     return this.http.get<PeopleResponse>(`${API}/Person`).pipe(map((response) => response.people));
   }
 
-  /** An unknown name isn't a failure: it gives a response with no person. */
+  /** An unknown name isn't a failure: a 404 becomes a response with no person. */
   getCareer(name: string): Observable<CareerResponse> {
     return this.http
       .get<CareerResponse>(`${API}/AstronautDuty/${encodeURIComponent(name)}`)

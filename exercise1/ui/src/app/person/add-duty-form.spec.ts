@@ -42,6 +42,7 @@ describe('AddDutyForm', () => {
 
   beforeEach(() => addDuty.mockClear());
 
+  // Tests UI-2.2
   it('saves a duty and confirms it', async () => {
     await show(astronaut);
     fill('rank', 'Colonel');
@@ -57,6 +58,7 @@ describe('AddDutyForm', () => {
     expect(page.textContent).toContain('Duty added for Samantha Carter.');
   });
 
+  // Tests SAFE-1.4
   it('asks for missing details', async () => {
     await show(astronaut);
     await submit();
@@ -64,6 +66,7 @@ describe('AddDutyForm', () => {
     expect(addDuty).not.toHaveBeenCalled();
   });
 
+  // Tests UI-2.2
   it("shows the API's reason and keeps the details when it rejects a duty", async () => {
     const rejection = new HttpErrorResponse({
       status: 400,

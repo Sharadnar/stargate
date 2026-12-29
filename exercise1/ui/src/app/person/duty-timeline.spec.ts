@@ -10,6 +10,7 @@ describe('DutyTimeline', () => {
     return fixture.nativeElement;
   }
 
+  // Tests UI-1.1
   it('lists duties newest first and marks the current one', async () => {
     const page = await show([
       {

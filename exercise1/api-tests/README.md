@@ -30,6 +30,7 @@ dotnet test --settings api-tests/coverage.runsettings --collect "XPlat Code Cove
 `SampleData` fills an empty Development database. To start over with it, stop the API, then from `exercise1/api`:
 
 ```
+dotnet restore
 dotnet tool restore
 dotnet ef database drop --force
 dotnet ef database update

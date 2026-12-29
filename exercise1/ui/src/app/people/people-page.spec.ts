@@ -88,6 +88,7 @@ describe('PeoplePage', () => {
     expect(names()).toHaveLength(2);
   });
 
+  // Tests UI-2.1, UI-2.2
   it('shows that a retry is running, then its result', async () => {
     getPeople.mockImplementation(unreachable);
     await show();

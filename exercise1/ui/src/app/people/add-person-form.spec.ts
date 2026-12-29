@@ -34,6 +34,7 @@ describe('AddPersonForm', () => {
     expect(page.textContent).not.toContain('added');
   });
 
+  // Tests SAFE-1.4
   it('refuses a blank name', async () => {
     const page = await submitName('   ');
     expect(page.textContent).toContain('Enter a name.');

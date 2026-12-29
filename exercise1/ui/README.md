@@ -4,19 +4,18 @@ Angular front end for the Stargate API: find people, see an astronaut's career, 
 
 ## Run it
 
-Start the API first, from `exercise1/api`:
+Create the database once, from `exercise1/api`:
 
 ```
+dotnet restore
 dotnet tool restore
 dotnet ef database update
-dotnet run --launch-profile http
 ```
 
-Then, from this folder:
+Then start the API and the UI together, from the repository's root (needs PowerShell 7):
 
 ```
-npm install
-npm start
+./start.ps1
 ```
 
 Open http://localhost:4200. The dev server forwards `/api` to the API on port 5204 (`proxy.conf.json`).
