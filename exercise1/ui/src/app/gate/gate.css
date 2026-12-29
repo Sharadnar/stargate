@@ -50,16 +50,13 @@ svg,
   transition: opacity 0.3s;
 }
 
-.water {
-  opacity: 0.22;
-}
-
-.ripple,
-.swell {
-  fill: none;
-  stroke: #d9f3ff;
-  stroke-width: 2;
-  opacity: 0;
+/* Fills the opening: 68 of the ring's radius of 100 */
+canvas {
+  position: absolute;
+  inset: 16%;
+  width: 68%;
+  height: 68%;
+  border-radius: 50%;
 }
 
 /* Dialing: the inner ring turns and the chevrons lock in order, except the last */
@@ -72,7 +69,7 @@ svg,
   animation: lock 0.35s var(--delay) both;
 }
 
-/* Open: the last chevron locks and the surface appears with one ripple */
+/* Open: the last chevron locks and the surface splashes into view */
 
 :host(.open) .light {
   fill: var(--accent);
@@ -84,11 +81,7 @@ svg,
 
 :host(.open) .horizon {
   opacity: 1;
-  animation: burst 0.7s cubic-bezier(0.2, 0.8, 0.3, 1);
-}
-
-:host(.open) .ripple {
-  animation: ripple 1.6s ease-out;
+  animation: burst 0.35s ease-out;
 }
 
 /* Failed: the surface disappears and the chevrons flash red, slowly enough to be safe to look at */
@@ -96,35 +89,6 @@ svg,
 :host(:is(.failed, .no-match)) .light {
   fill: #6b2119;
   animation: alarm 0.6s 3;
-}
-
-/* Wide and faint, to look like a swell and not a drawn circle */
-.swell {
-  stroke-width: 9;
-}
-
-/* While it's open: two layers of water drift across each other and faint rings spread outward.
-   The water moves by transform alone, so the browser doesn't redraw its filter for each frame. */
-
-:host(.open) .water {
-  animation: drift 80s linear infinite;
-}
-
-:host(.open) .water.reverse {
-  animation-duration: 110s;
-  animation-direction: reverse;
-}
-
-:host(.open) .swell {
-  animation: swell 12s 1.5s linear infinite;
-}
-
-:host(.open) .swell:nth-of-type(3) {
-  animation-delay: 5.5s;
-}
-
-:host(.open) .swell:nth-of-type(4) {
-  animation-delay: 9.5s;
 }
 
 @keyframes turn {
@@ -152,48 +116,12 @@ svg,
   from {
     opacity: 0;
     transform: scale(0.2);
-    filter: brightness(2);
-  }
-}
-
-@keyframes drift {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes swell {
-  from {
-    opacity: 0;
-    transform: scale(0.05);
-  }
-  25% {
-    opacity: 0.1;
-  }
-  to {
-    opacity: 0;
-    transform: scale(1);
-  }
-}
-
-@keyframes ripple {
-  from {
-    opacity: 0.9;
-    transform: scale(0);
-  }
-  to {
-    opacity: 0;
-    transform: scale(1);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   :host(.dialing) .marks,
   :host(.open) .horizon,
-  :host(.open) .ripple,
-  :host(.open) .water,
-  :host(.open) .water.reverse,
-  :host(.open) .swell,
   :host(:is(.failed, .no-match)) .light {
     animation: none;
   }
