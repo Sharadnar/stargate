@@ -38,7 +38,7 @@ public sealed class GetAstronautDutiesByNameTests : IDisposable
         var result = await new GetAstronautDutiesByNameHandler(_context)
             .Handle(new GetAstronautDutiesByName { Name = "Samantha Carter" }, CancellationToken.None);
 
-        Assert.Equal("Samantha Carter", result.Person.Name);
+        Assert.Equal("Samantha Carter", result.Person!.Name);
         Assert.Equal(["Mission Specialist", "Science Officer"], result.AstronautDuties.Select(duty => duty.DutyTitle));
         Assert.Equal(new DateTime(1999, 8, 5), result.AstronautDuties[1].DutyEndDate);
     }
@@ -51,7 +51,7 @@ public sealed class GetAstronautDutiesByNameTests : IDisposable
         var result = await new GetAstronautDutiesByNameHandler(_context)
             .Handle(new GetAstronautDutiesByName { Name = "Catherine Langford" }, CancellationToken.None);
 
-        Assert.Equal("Catherine Langford", result.Person.Name);
+        Assert.Equal("Catherine Langford", result.Person!.Name);
         Assert.Empty(result.AstronautDuties);
     }
 }
