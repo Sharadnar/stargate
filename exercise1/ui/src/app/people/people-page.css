@@ -1,14 +1,7 @@
 :host {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
-}
-
-.title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
 }
 
 /* Kept on the page while empty, so screen readers announce the message when it appears. */
@@ -18,7 +11,8 @@
 
 .tools {
   display: grid;
-  grid-template-columns: 1fr 12rem;
+  grid-template-columns: 1fr 12rem auto;
+  align-items: end;
   gap: 1rem;
 }
 
@@ -58,9 +52,11 @@ tbody tr {
 
 tbody tr:hover {
   background: var(--surface-raised);
+  box-shadow: inset 3px 0 var(--accent);
 }
 
 td a {
+  overflow-wrap: anywhere;
   color: var(--text);
   font-weight: 600;
   text-decoration: none;
@@ -73,7 +69,7 @@ td a::after {
 }
 
 .tools-placeholder {
-  height: 4.25rem;
+  height: 7rem;
 }
 
 .table-placeholder {

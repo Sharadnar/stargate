@@ -1,19 +1,32 @@
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/600.css';
+@import '@fontsource/barlow-condensed/500.css';
+@import '@fontsource/barlow-condensed/600.css';
+
 :root {
   color-scheme: dark;
 
-  --bg: #0c1118;
-  --surface: #141b25;
-  --surface-raised: #1b2431;
-  --line: #2a3545;
-  --text: #e8edf4;
-  --muted: #9aa8ba;
-  --accent: #f2b45a;
+  /* Gunmetal, chevron amber and event-horizon blue */
+  --bg: #0b0e11;
+  --surface: #14191d;
+  --surface-raised: #1e252a;
+  --line: #303a41;
+  --text: #e8edef;
+  --muted: #9dabb3;
+  --accent: #f5a83d;
   --on-accent: #1d1303;
-  --active: #6fd3a8;
+  --active: #7fcdf4;
   --danger: #ff9a8b;
-  --radius: 10px;
+  --radius: 3px;
 
-  font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  /* On a phone the ring runs off both sides, so its opening still fits the title */
+  --gate-size: min(33rem, 128vw);
+  /* How much of its height shows above the first panel */
+  --gate-shown: 0.55;
+  --title-size: clamp(2.5rem, 8vw, 4rem);
+
+  --condensed: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: Barlow, 'Segoe UI', system-ui, sans-serif;
   line-height: 1.5;
 }
 
@@ -34,15 +47,18 @@ p {
 }
 
 h1 {
-  font-size: 2rem;
+  font-family: var(--condensed);
+  font-size: var(--title-size);
   font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  line-height: 1;
+  overflow-wrap: anywhere;
 }
 
 h2 {
-  font-size: 1.1rem;
+  font-family: var(--condensed);
+  font-size: 1.5rem;
   font-weight: 600;
+  line-height: 1.2;
 }
 
 a {
@@ -56,9 +72,35 @@ a {
 
 /* Shared by both pages and both forms */
 
+/*
+ * A page's title, at the center of the gate. It fills the gate's opening down to the first panel.
+ * The last row is the space between a centered title and that panel, so longer titles grow upward.
+ */
+.hero {
+  display: grid;
+  grid-template-rows: 1fr auto minmax(
+      calc(var(--gate-size) * (var(--gate-shown) - 0.5) - 1.5rem - var(--title-size) * 0.45),
+      auto
+    );
+  justify-items: center;
+  width: min(100%, var(--gate-size) * 0.64);
+  min-height: calc(var(--gate-size) * (var(--gate-shown) - 0.2) - 1.5rem);
+  margin-inline: auto;
+  text-align: center;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.6);
+}
+
+.hero h1 {
+  grid-row: 2;
+  /* Measures the title by its letters, not its line height, so they are what gets centered */
+  text-box: trim-both cap text;
+}
+
 .panel {
   background: var(--surface);
   border: 1px solid var(--line);
+  /* A lit top edge, like a machined plate */
+  border-top-color: #56646c;
   border-radius: var(--radius);
   padding: 1.25rem;
 }
@@ -137,7 +179,7 @@ select {
   height: 2.75rem;
   padding: 0 0.75rem;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: var(--bg);
   color: var(--text);
   font: inherit;
@@ -156,7 +198,7 @@ button {
   height: 2.75rem;
   padding: 0 1.1rem;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: var(--accent);
   color: var(--on-accent);
   font: inherit;

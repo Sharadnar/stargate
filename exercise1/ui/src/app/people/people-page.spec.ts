@@ -5,6 +5,7 @@ import { Observable, Subject, of, throwError } from 'rxjs';
 import { Person } from '../core/models';
 import { StargateApi } from '../core/stargate-api';
 import { stubDialog } from '../../testing/stub-dialog';
+import { GateStatus } from '../gate/gate-status';
 import { PeoplePage } from './people-page';
 
 const person = (personId: number, name: string): Person => ({
@@ -55,7 +56,7 @@ describe('PeoplePage', () => {
   }
 
   async function addSomeone(): Promise<void> {
-    page.querySelector<HTMLButtonElement>('.title button')!.click();
+    page.querySelector<HTMLButtonElement>('.tools button')!.click();
     type('[formControlName=name]', 'Jonas Quinn');
     page.querySelector<HTMLButtonElement>('dialog [type=submit]')!.click();
     await fixture.whenStable();
@@ -102,6 +103,24 @@ describe('PeoplePage', () => {
     expect(names()).toHaveLength(2);
     expect(page.querySelector<HTMLInputElement>('[type=search]')!.value).toBe('');
     expect(page.querySelector('select')!.value).toBe('');
+  });
+
+  it('tells the gate the result once typing pauses', async () => {
+    await show();
+    const searched = vi.spyOn(TestBed.inject(GateStatus), 'searched');
+    vi.useFakeTimers();
+    try {
+      for (const text of ['n', 'no', 'nobody']) {
+        type('[type=search]', text);
+        TestBed.tick();
+        vi.advanceTimersByTime(200);
+      }
+      expect(searched).not.toHaveBeenCalled();
+      vi.advanceTimersByTime(300);
+      expect(searched.mock.calls).toEqual([[false]]);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('says when there are no people', async () => {
