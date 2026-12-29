@@ -8,6 +8,11 @@ on:
 permissions:
   contents: read
 
+# A new push to a pull request stops its older run. Runs on main always finish.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   api:
     runs-on: ubuntu-latest
@@ -23,8 +28,12 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
+      # NU1903 and NU1904 are packages with a known high or critical vulnerability.
       - name: Build
-        run: dotnet build Stargate.slnx
+        run: dotnet build Stargate.slnx -warnaserror:NU1903,NU1904
+
+      - name: Check formatting
+        run: dotnet format Stargate.slnx --no-restore --verify-no-changes
 
       - name: Test
         run: >
@@ -45,6 +54,10 @@ jobs:
           dotnet tool restore
           dotnet ef database update --no-build
 
+      - name: Check for a missing migration
+        working-directory: exercise1/api
+        run: dotnet ef migrations has-pending-model-changes --no-build
+
   ui:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -63,6 +76,12 @@ jobs:
 
       - name: Install
         run: npm ci
+
+      - name: Check for vulnerable packages
+        run: npm audit --audit-level=high
+
+      - name: Check formatting
+        run: npm run format:check
 
       - name: Build
         run: npm run build
