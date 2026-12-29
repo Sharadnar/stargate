@@ -1,4 +1,5 @@
-﻿using Dapper;
+﻿using System.Net;
+using Dapper;
 using MediatR;
 using StargateAPI.Business.Data;
 using StargateAPI.Business.Dtos;
@@ -31,6 +32,14 @@ namespace StargateAPI.Business.Queries
 
             result.Person = person;
 
+            if (person == null)
+            {
+                result.Success = false;
+                result.Message = "Unknown person";
+                result.ResponseCode = (int)HttpStatusCode.NotFound;
+                return result;
+            }
+
             query = $"SELECT * FROM [AstronautDuty] WHERE {person.PersonId} = PersonId Order By DutyStartDate Desc";
 
             var duties = await _context.Connection.QueryAsync<AstronautDuty>(query);
@@ -44,7 +53,7 @@ namespace StargateAPI.Business.Queries
 
     public class GetAstronautDutiesByNameResult : BaseResponse
     {
-        public PersonAstronaut Person { get; set; }
-        public List<AstronautDuty> AstronautDuties { get; set; } = new List<AstronautDuty>();
+        public PersonAstronaut? Person { get; set; }
+        public List<AstronautDuty> AstronautDuties { get; set; } = [];
     }
 }
