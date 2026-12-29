@@ -1,24 +1,26 @@
 :host {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
 }
 
-:host > a {
-  justify-self: start;
+.hero a {
+  align-self: end;
+  margin-bottom: 0.75rem;
+  color: var(--text);
 }
 
-.title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1rem;
+.message app-status-badge {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: 1.4rem;
 }
 
 dl {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem 2.5rem;
-  margin: 1.25rem 0 0;
+  margin: 0;
 }
 
 dt {
@@ -28,7 +30,9 @@ dt {
 
 dd {
   margin: 0;
-  font-size: 1.1rem;
+  font-family: var(--condensed);
+  font-size: 1.4rem;
+  font-weight: 500;
 }
 
 .columns {

@@ -14,15 +14,16 @@ import { Person } from './models';
       display: inline-block;
       padding: 0.1rem 0.6rem;
       border: 1px solid var(--line);
-      border-radius: 6px;
+      border-radius: var(--radius);
+      background: var(--surface);
       color: var(--text);
-      font-size: 0.8rem;
+      font-size: 0.8em;
       white-space: nowrap;
     }
 
     .active {
       border-color: currentColor;
-      background: color-mix(in srgb, var(--active) 14%, transparent);
+      background: color-mix(in srgb, var(--active) 14%, var(--surface));
       color: var(--active);
     }
 

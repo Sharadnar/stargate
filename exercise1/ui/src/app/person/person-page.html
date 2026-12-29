@@ -1,4 +1,7 @@
-<a routerLink="/">All people</a>
+<div class="hero">
+  <a routerLink="/">All people</a>
+  <h1>{{ latest()?.person?.name ?? name() }}</h1>
+</div>
 
 @if (latest(); as current) {
   @if (career.error()) {
@@ -12,39 +15,39 @@
   }
 
   @if (current.person; as person) {
-    <section>
-      <div class="title">
-        <h1>{{ person.name }}</h1>
+    @if (person.currentDutyTitle) {
+      <dl class="panel">
+        <div>
+          <dt>Status</dt>
+          <dd><app-status-badge [person]="person" /></dd>
+        </div>
+        <div>
+          <dt>Rank</dt>
+          <dd>{{ person.currentRank }}</dd>
+        </div>
+        @if (person.currentDutyTitle !== RETIRED) {
+          <div>
+            <dt>Current duty</dt>
+            <dd>{{ person.currentDutyTitle }}</dd>
+          </div>
+        }
+        <div>
+          <dt>Career start</dt>
+          <dd>{{ person.careerStartDate | date: 'd MMM y' }}</dd>
+        </div>
+        @if (person.careerEndDate) {
+          <div>
+            <dt>Career end</dt>
+            <dd>{{ person.careerEndDate | date: 'd MMM y' }}</dd>
+          </div>
+        }
+      </dl>
+    } @else {
+      <div class="panel message">
         <app-status-badge [person]="person" />
+        <p>{{ person.name }} has never held an astronaut duty.</p>
       </div>
-
-      @if (person.currentDutyTitle) {
-        <dl>
-          <div>
-            <dt>Rank</dt>
-            <dd>{{ person.currentRank }}</dd>
-          </div>
-          @if (person.currentDutyTitle !== RETIRED) {
-            <div>
-              <dt>Current duty</dt>
-              <dd>{{ person.currentDutyTitle }}</dd>
-            </div>
-          }
-          <div>
-            <dt>Career start</dt>
-            <dd>{{ person.careerStartDate | date: 'd MMM y' }}</dd>
-          </div>
-          @if (person.careerEndDate) {
-            <div>
-              <dt>Career end</dt>
-              <dd>{{ person.careerEndDate | date: 'd MMM y' }}</dd>
-            </div>
-          }
-        </dl>
-      } @else {
-        <p class="muted">{{ person.name }} has never held an astronaut duty.</p>
-      }
-    </section>
+    }
 
     <div class="columns">
       @if (person.currentDutyTitle) {

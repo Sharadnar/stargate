@@ -1,6 +1,5 @@
-<div class="title">
+<div class="hero">
   <h1>People</h1>
-  <button type="button" (click)="savedName.set(''); addPerson.open()">Add person</button>
 </div>
 <app-add-person-dialog #addPerson (saved)="showSaved($event)" />
 <p class="success" role="status">{{ savedName() && savedName() + ' added.' }}</p>
@@ -16,7 +15,7 @@
     </app-load-error>
   }
 
-  <div class="tools">
+  <div class="tools panel">
     <label class="field">
       Search by name, rank or duty
       <input type="search" #searchBox [value]="search()" (input)="search.set(searchBox.value)" />
@@ -30,6 +29,7 @@
         }
       </select>
     </label>
+    <button type="button" (click)="savedName.set(''); addPerson.open()">Add person</button>
   </div>
 
   @if (matches().length) {
