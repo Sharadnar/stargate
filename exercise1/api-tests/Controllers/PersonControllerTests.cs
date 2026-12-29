@@ -22,6 +22,7 @@ public sealed class PersonControllerTests : IDisposable
     }
 
     [Fact]
+    // Tests PER-2.1
     public async Task CreatePerson_WhenNameIsNew_PersonCanBeRetrieved()
     {
         var created = await _client.PostAsJsonAsync("/Person", "Samantha Carter");
@@ -39,6 +40,7 @@ public sealed class PersonControllerTests : IDisposable
     [Theory]
     [InlineData("", "non-empty request body")]
     [InlineData("{ not json", "invalid start of a property name")]
+    // Tests SAFE-1.1
     public async Task CreatePerson_WhenBodyIsUnreadable_ReturnsBadRequest(string body, string reason)
     {
         var response = await _client.PostAsync("/Person", new StringContent(body, Encoding.UTF8, "application/json"));

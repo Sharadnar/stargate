@@ -2,7 +2,7 @@
 
 The Astronaut Career Tracking System (ACTS) keeps a record of people and the duties they have held as astronauts.
 
-This document has the requirements twice: a [short list](#short-list) to read, and [detailed statements](#detailed-requirements) to build and test against. Where the original requirements left a question open, the answer is under [decisions](#decisions).
+This document has the requirements twice: a [short list](#short-list) to read, and [detailed statements](#detailed-requirements) to build and test against. Where the original requirements left a question open, the answer is under [decisions](#decisions). The [traceability tables](#traceability) link each requirement to its source and its tests.
 
 ## Short list
 
@@ -155,3 +155,86 @@ Each statement describes one behavior that can be tested. "Shall" marks what the
 - **Q7** Is "add/update a person" one operation that does either, or two? **Two.** The name is the only field, so an update is a rename. A combined operation would turn a mistyped name into a new person. *(PER-2.1, PER-3.1, PER-4.2)*
 - **Q8** Is there a longest allowed name, rank or title? **Yes.** 200 characters for a name, and 100 for a rank or title. The original requirements give no limits, so these are generous ones. *(SAFE-1.5)*
 - **Q9** Which time zone decides today's date? **UTC.** The answer doesn't depend on where the server runs. In time zones ahead of UTC, a duty starting today is rejected until UTC reaches that date. Handling local dates is a later improvement. *(DUTY-1.5)*
+
+## Traceability
+
+Where each requirement comes from in the [original README](../exercise1/README.md), and the tests that show it is met.
+
+- **Source:** "API" and "UI" are the numbered lists under the README's Requirements heading. "Definition", "Rule" and "Task" are its other lists. "Decision" is one of the [decisions](#decisions) above. "Assumed" means the README doesn't say.
+- **Tests:** "Partly" means the tests don't yet check everything the requirement says. Each of these tests also names its requirements in a comment, such as `// Tests DUTY-2.1`.
+
+### Data: sources and tests
+
+| ID | Source | Tests |
+|---|---|---|
+| DATA-1.1 | Introduction | `CreatePersonTests.Handle_WhenNameIsNew_SavesPersonAndReturnsId` |
+| DATA-2.1 | Definition 2, Rule 3 | Not yet |
+| DATA-2.2 | Definition 2; start date assumed | `CreateAstronautDutyTests.Handle_WhenStartDateHasTime_SavesDateOnly` |
+| DATA-2.3 | Definition 2, Rule 3 | Partly: `AstronautDutyControllerTests.CreateAstronautDuty_WhenDutyIsNew_UpdatesPersonDetails` |
+| DATA-3.1 | Definitions 1 and 3 | Partly: `CreateAstronautDutyTests.Handle_WhenDutyIsNew_SavesDutyAndReturnsId` |
+| DATA-4.1 | Rule 2 | Partly: `GetPeopleTests.Handle_WhenOnlySomeAreAstronauts_ReturnsEveryone`<br>`GetAstronautDutiesByNameTests.Handle_WhenPersonHasNoDuties_ReturnsEmptyList` |
+
+### People: sources and tests
+
+| ID | Source | Tests |
+|---|---|---|
+| PER-1.1 | Rule 1 | Not yet |
+| PER-1.2 | Rule 1 | Not yet |
+| PER-1.3 | Rule 1, Decision Q5 | Not yet |
+| PER-1.4 | Rule 1, Decision Q5 | Not yet |
+| PER-1.5 | Decision Q5 | Partly: `CreatePersonTests.Handle_WhenNameIsNew_SavesPersonAndReturnsId` |
+| PER-2.1 | API 3, Decision Q7 | `PersonControllerTests.CreatePerson_WhenNameIsNew_PersonCanBeRetrieved` |
+| PER-3.1 | API 3, Decision Q7 | Not yet |
+| PER-4.1 | API 1 | `GetPersonByNameTests.Handle_WhenPersonIsAstronaut_ReturnsAstronautDetails` |
+| PER-4.2 | API 1, 3, 4 and 5; status assumed | Partly: `AstronautDutyControllerTests.GetAstronautDutiesByName_WhenPersonIsUnknown_ReturnsNotFound` |
+| PER-5.1 | API 2 | `GetPeopleTests.Handle_WhenOnlySomeAreAstronauts_ReturnsEveryone` |
+
+### Duties: sources and tests
+
+| ID | Source | Tests |
+|---|---|---|
+| DUTY-1.1 | API 5 | `CreateAstronautDutyTests.Handle_WhenDutyIsNew_SavesDutyAndReturnsId` |
+| DUTY-1.2 | Assumed | Partly: `CreateAstronautDutyTests.Handle_WhenStartDateHasTime_SavesDateOnly` |
+| DUTY-1.3 | Assumed | Partly: `CreateAstronautDutyTests.Process_WhenDutyIsRepeated_ThrowsBadHttpRequestException` |
+| DUTY-1.4 | API 5 | Not yet |
+| DUTY-1.5 | Decisions Q2 and Q9 | Not yet |
+| DUTY-2.1 | API 4; order assumed | `AstronautDutyControllerTests.GetAstronautDutiesByName_WhenPersonHasDuties_ReturnsDuties`<br>`GetAstronautDutiesByNameTests.Handle_WhenPersonHasDuties_ReturnsOnlyTheirsNewestFirst` |
+| DUTY-3.1 | Rule 4 | Not yet |
+| DUTY-3.2 | Rules 3 and 4 | Not yet |
+| DUTY-4.1 | Rule 5 | Not yet |
+| DUTY-4.2 | Rule 5, Decision Q1 | Not yet |
+| DUTY-5.1 | Rule 6 | Not yet |
+| DUTY-5.2 | Rule 7 | Not yet |
+| DUTY-5.3 | Decisions Q3 and Q4 | Not yet |
+| DUTY-5.4 | Decision Q4 | Not yet |
+| DUTY-5.5 | Rule 6, Decision Q6 | Not yet |
+
+### Safety and logging: sources and tests
+
+| ID | Source | Tests |
+|---|---|---|
+| SAFE-1.1 | Task 3 | Partly: `AstronautDutyControllerTests.CreateAstronautDuty_WhenBodyIsUnreadable_ReturnsBadRequest`<br>`PersonControllerTests.CreatePerson_WhenBodyIsUnreadable_ReturnsBadRequest` |
+| SAFE-1.2 | Task 3 | Not yet |
+| SAFE-1.3 | Task 3 | Not yet |
+| SAFE-1.4 | Task 3 | Not yet |
+| SAFE-1.5 | Task 3, Decision Q8 | Not yet |
+| SAFE-2.1 | Task 3 | Partly: `AstronautDutyControllerTests.GetAstronautDutiesByName_WhenPersonIsUnknown_ReturnsNotFound` |
+| SAFE-2.2 | Task 3 | Not yet |
+| SAFE-2.3 | Task 3 | Not yet |
+| LOG-1.1 | Task 5 | Not yet |
+| LOG-1.2 | Task 5 | Not yet |
+
+### User interface: sources and tests
+
+| ID | Source | Tests |
+|---|---|---|
+| UI-1.1 | UI 2 | Not yet |
+| UI-2.1 | UI 3 | Not yet |
+| UI-2.2 | UI 3 | Not yet |
+
+### Not mapped to one requirement
+
+- **Task 1**, generate the database: a setup step.
+- **Task 2**, enforce the rules: covered by the requirements that come from Rules 1 to 7.
+- **Task 4**, unit tests with more than 50% coverage: measured on every pull request.
+- **UI 1**, production-level quality: can't be tested as written.

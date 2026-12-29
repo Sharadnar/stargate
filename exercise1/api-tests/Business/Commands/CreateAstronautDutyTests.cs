@@ -14,6 +14,7 @@ public sealed class CreateAstronautDutyTests : IDisposable
         new() { Name = name, Rank = "Major", DutyTitle = "Mission Specialist", DutyStartDate = startDate };
 
     [Fact]
+    // Tests DATA-3.1, DUTY-1.1
     public async Task Handle_WhenDutyIsNew_SavesDutyAndReturnsId()
     {
         var person = _database.AddPerson("Samantha Carter");
@@ -32,6 +33,7 @@ public sealed class CreateAstronautDutyTests : IDisposable
     }
 
     [Fact]
+    // Tests DATA-2.2, DUTY-1.2
     public async Task Handle_WhenStartDateHasTime_SavesDateOnly()
     {
         _database.AddPerson("Samantha Carter");
@@ -66,6 +68,7 @@ public sealed class CreateAstronautDutyTests : IDisposable
     }
 
     [Fact]
+    // Tests DUTY-1.3
     public async Task Process_WhenDutyIsRepeated_ThrowsBadHttpRequestException()
     {
         var startDate = new DateTime(1999, 8, 6);

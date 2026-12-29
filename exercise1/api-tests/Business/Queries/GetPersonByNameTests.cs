@@ -18,6 +18,7 @@ public sealed class GetPersonByNameTests : IDisposable
     }
 
     [Fact]
+    // Tests PER-4.1
     public async Task Handle_WhenPersonIsAstronaut_ReturnsAstronautDetails()
     {
         var saved = _database.AddAstronaut("Jonas Quinn", "Specialist", "Linguist", new DateTime(2002, 6, 7));

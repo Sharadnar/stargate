@@ -27,6 +27,7 @@ public sealed class GetPeopleTests : IDisposable
     }
 
     [Fact]
+    // Tests DATA-4.1, PER-5.1
     public async Task Handle_WhenOnlySomeAreAstronauts_ReturnsEveryone()
     {
         _database.AddPerson("Catherine Langford");
