@@ -22,7 +22,7 @@ public sealed class PersonControllerTests : IDisposable
     }
 
     [Fact]
-    public async Task A_new_person_can_be_added_and_then_retrieved()
+    public async Task CreatePerson_WhenNameIsNew_PersonCanBeRetrieved()
     {
         var created = await _client.PostAsJsonAsync("/Person", "Samantha Carter");
         Assert.Equal(HttpStatusCode.OK, created.StatusCode);
@@ -39,7 +39,7 @@ public sealed class PersonControllerTests : IDisposable
     [Theory]
     [InlineData("", "non-empty request body")]
     [InlineData("{ not json", "invalid start of a property name")]
-    public async Task A_body_that_cannot_be_read_is_a_bad_request(string body, string reason)
+    public async Task CreatePerson_WhenBodyIsUnreadable_ReturnsBadRequest(string body, string reason)
     {
         var response = await _client.PostAsync("/Person", new StringContent(body, Encoding.UTF8, "application/json"));
 

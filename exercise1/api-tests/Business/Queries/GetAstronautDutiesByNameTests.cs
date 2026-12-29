@@ -18,7 +18,7 @@ public sealed class GetAstronautDutiesByNameTests : IDisposable
     }
 
     [Fact]
-    public async Task Handler_returns_only_that_persons_duties_newest_first()
+    public async Task Handle_WhenPersonHasDuties_ReturnsOnlyTheirsNewestFirst()
     {
         _database.AddAstronaut("Jonas Quinn", "Specialist", "Linguist", new DateTime(2002, 6, 7));
         using (var setup = _database.CreateContext())
@@ -44,7 +44,7 @@ public sealed class GetAstronautDutiesByNameTests : IDisposable
     }
 
     [Fact]
-    public async Task Handler_returns_no_duties_for_someone_who_never_had_one()
+    public async Task Handle_WhenPersonHasNoDuties_ReturnsEmptyList()
     {
         _database.AddPerson("Catherine Langford");
 

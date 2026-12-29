@@ -18,7 +18,7 @@ public sealed class GetPeopleTests : IDisposable
     }
 
     [Fact]
-    public async Task Handler_returns_an_empty_list_when_there_is_no_one()
+    public async Task Handle_WhenThereAreNoPeople_ReturnsEmptyList()
     {
         var result = await new GetPeopleHandler(_context).Handle(new GetPeople(), CancellationToken.None);
 
@@ -27,7 +27,7 @@ public sealed class GetPeopleTests : IDisposable
     }
 
     [Fact]
-    public async Task Handler_returns_astronauts_and_everyone_else()
+    public async Task Handle_WhenOnlySomeAreAstronauts_ReturnsEveryone()
     {
         _database.AddPerson("Catherine Langford");
         _database.AddAstronaut("Jonas Quinn", "Specialist", "Linguist", new DateTime(2002, 6, 7));

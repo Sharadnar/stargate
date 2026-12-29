@@ -18,7 +18,7 @@ public sealed class GetPersonByNameTests : IDisposable
     }
 
     [Fact]
-    public async Task Handler_returns_the_astronaut_details()
+    public async Task Handle_WhenPersonIsAstronaut_ReturnsAstronautDetails()
     {
         var saved = _database.AddAstronaut("Jonas Quinn", "Specialist", "Linguist", new DateTime(2002, 6, 7));
         _database.AddPerson("Catherine Langford");
