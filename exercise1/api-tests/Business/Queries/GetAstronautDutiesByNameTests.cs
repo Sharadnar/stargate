@@ -56,4 +56,18 @@ public sealed class GetAstronautDutiesByNameTests : IDisposable
         Assert.Equal("Catherine Langford", result.Person!.Name);
         Assert.Empty(result.AstronautDuties);
     }
+
+    [Fact]
+    // Tests SAFE-1.2
+    public async Task Handle_WhenNameIsSql_ReturnsNoPersonOrDuties()
+    {
+        _database.AddAstronaut("Samantha Carter", "Major", "Mission Specialist", new DateTime(1999, 8, 6));
+
+        var result = await new GetAstronautDutiesByNameHandler(_context)
+            .Handle(new GetAstronautDutiesByName { Name = "' OR 1=1 --" }, CancellationToken.None);
+
+        Assert.Equal("Unknown person", result.Message);
+        Assert.Null(result.Person);
+        Assert.Empty(result.AstronautDuties);
+    }
 }

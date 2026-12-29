@@ -214,8 +214,8 @@ Where each requirement comes from in the [original README](../exercise1/README.m
 | ID | Source | Tests |
 |---|---|---|
 | SAFE-1.1 | Task 3 | Partly: `AstronautDutyControllerTests.CreateAstronautDuty_WhenBodyIsUnreadable_ReturnsBadRequest`<br>`PersonControllerTests.CreatePerson_WhenBodyIsUnreadable_ReturnsBadRequest` |
-| SAFE-1.2 | Task 3 | Not yet |
-| SAFE-1.3 | Task 3 | Not yet |
+| SAFE-1.2 | Task 3 | `GetPersonByNameTests.Handle_WhenNameIsSql_ReturnsNoPerson`<br>`GetAstronautDutiesByNameTests.Handle_WhenNameIsSql_ReturnsNoPersonOrDuties`<br>`CreateAstronautDutyTests.Handle_WhenNameIsSql_SavesDutyToThatPerson` |
+| SAFE-1.3 | Task 3 | `AstronautDutyControllerTests.CreateAstronautDuty_WhenNameHasApostrophe_SavesDuty` |
 | SAFE-1.4 | Task 3 | `add-person-dialog.spec.ts`: refuses a blank name<br>`add-person-dialog.spec.ts`: asks for the missing details of an astronaut before saving anything<br>`add-duty-form.spec.ts`: asks for missing details |
 | SAFE-1.5 | Task 3, Decision Q8 | Not yet |
 | SAFE-2.1 | Task 3 | Partly: `AstronautDutyControllerTests.GetAstronautDutiesByName_WhenPersonIsUnknown_ReturnsNotFound` |

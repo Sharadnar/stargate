@@ -40,12 +40,12 @@ namespace StargateAPI.Business.Commands
         public async Task<CreateAstronautDutyResult> Handle(CreateAstronautDuty request, CancellationToken cancellationToken)
         {
             // Person
-            var query = $"SELECT * FROM [Person] WHERE \'{request.Name}\' = Name";
-            var person = await _context.Connection.QueryFirstOrDefaultAsync<Person>(query);
+            var query = "SELECT * FROM [Person] WHERE Name = @Name";
+            var person = await _context.Connection.QueryFirstOrDefaultAsync<Person>(query, new { request.Name });
 
             // Astronaut Duty
-            query = $"SELECT * FROM [AstronautDuty] WHERE {person.Id} = PersonId Order By DutyStartDate Desc";
-            var currentDuty = await _context.Connection.QueryFirstOrDefaultAsync<AstronautDuty>(query);
+            query = "SELECT * FROM [AstronautDuty] WHERE PersonId = @Id Order By DutyStartDate Desc";
+            var currentDuty = await _context.Connection.QueryFirstOrDefaultAsync<AstronautDuty>(query, new { person.Id });
 
             if (currentDuty != null)
             {
@@ -74,9 +74,9 @@ namespace StargateAPI.Business.Commands
             await _context.AstronautDuties.AddAsync(newAstronautDuty, cancellationToken);
 
             // Astronaut Detail
-            query = $"SELECT * FROM [AstronautDetail] WHERE {person.Id} = PersonId";
+            query = "SELECT * FROM [AstronautDetail] WHERE PersonId = @Id";
 
-            var astronautDetail = await _context.Connection.QueryFirstOrDefaultAsync<AstronautDetail>(query);
+            var astronautDetail = await _context.Connection.QueryFirstOrDefaultAsync<AstronautDetail>(query, new { person.Id });
 
             if (astronautDetail == null)
             {
