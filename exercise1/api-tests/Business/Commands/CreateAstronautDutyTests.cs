@@ -65,4 +65,20 @@ public sealed class CreateAstronautDutyTests : IDisposable
         Assert.Equal("Specialist", detail.CurrentRank);
         Assert.Equal("Linguist", detail.CurrentDutyTitle);
     }
+
+    [Fact]
+    // Tests SAFE-1.2
+    public async Task Handle_WhenNameIsSql_SavesDutyToThatPerson()
+    {
+        _database.AddPerson("Samantha Carter");
+        var person = _database.AddPerson("' OR 1=1 --");
+        using var context = _database.CreateContext();
+
+        await new CreateAstronautDutyHandler(context)
+            .Handle(Request("' OR 1=1 --", new DateTime(1999, 8, 6)), CancellationToken.None);
+
+        using var saved = _database.CreateContext();
+        var duty = Assert.Single(saved.AstronautDuties);
+        Assert.Equal(person.Id, duty.PersonId);
+    }
 }

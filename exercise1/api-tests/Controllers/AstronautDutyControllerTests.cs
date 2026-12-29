@@ -128,6 +128,25 @@ public sealed class AstronautDutyControllerTests : IDisposable
     }
 
     [Fact]
+    // Tests SAFE-1.3
+    public async Task CreateAstronautDuty_WhenNameHasApostrophe_SavesDuty()
+    {
+        // Arrange
+        await _client.PostAsJsonAsync("/Person", "Teal'c");
+
+        // Act
+        var response = await PostAstronautDuty("Teal'c", "Jaffa Master", "Mission Specialist", new DateTime(1997, 08, 01));
+
+        // Assert
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var found = await _client.GetFromJsonAsync<GetPersonByNameResult>("/Person/Teal'c");
+        Assert.Equal("Teal'c", found!.Person!.Name);
+        var saved = await _client.GetFromJsonAsync<GetAstronautDutiesByNameResult>("/AstronautDuty/Teal'c");
+        var duty = Assert.Single(saved!.AstronautDuties);
+        Assert.Equal("Mission Specialist", duty.DutyTitle);
+    }
+
+    [Fact]
     // Tests DUTY-2.1
     public async Task GetAstronautDutiesByName_WhenPersonHasDuties_ReturnsDuties()
     {

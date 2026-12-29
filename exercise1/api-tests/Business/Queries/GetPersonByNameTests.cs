@@ -36,4 +36,16 @@ public sealed class GetPersonByNameTests : IDisposable
         Assert.Equal(new DateTime(2002, 6, 7), person.CareerStartDate);
         Assert.Null(person.CareerEndDate);
     }
+
+    [Fact]
+    // Tests SAFE-1.2
+    public async Task Handle_WhenNameIsSql_ReturnsNoPerson()
+    {
+        _database.AddPerson("Samantha Carter");
+
+        var result = await new GetPersonByNameHandler(_context)
+            .Handle(new GetPersonByName { Name = "' OR 1=1 --" }, CancellationToken.None);
+
+        Assert.Null(result.Person);
+    }
 }
