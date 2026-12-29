@@ -195,8 +195,8 @@ Where each requirement comes from in the [original README](../exercise1/README.m
 |---|---|---|
 | DUTY-1.1 | API 5 | `CreateAstronautDutyTests.Handle_WhenDutyIsNew_SavesDutyAndReturnsId` |
 | DUTY-1.2 | Assumed | Partly: `CreateAstronautDutyTests.Handle_WhenStartDateHasTime_SavesDateOnly` |
-| DUTY-1.3 | Assumed | Partly: `CreateAstronautDutyTests.Process_WhenDutyIsRepeated_ThrowsBadHttpRequestException` |
-| DUTY-1.4 | API 5 | Not yet |
+| DUTY-1.3 | Assumed | `AstronautDutyControllerTests.CreateAstronautDuty_WhenDutyIsRepeated_ReturnsConflict` |
+| DUTY-1.4 | API 5 | `AstronautDutyControllerTests.CreateAstronautDuty_WhenAnotherPersonHasSameDuty_ReturnsOk` |
 | DUTY-1.5 | Decisions Q2 and Q9 | Not yet |
 | DUTY-2.1 | API 4; order assumed | `AstronautDutyControllerTests.GetAstronautDutiesByName_WhenPersonHasDuties_ReturnsDuties`<br>`GetAstronautDutiesByNameTests.Handle_WhenPersonHasDuties_ReturnsOnlyTheirsNewestFirst` |
 | DUTY-3.1 | Rule 4 | Not yet |

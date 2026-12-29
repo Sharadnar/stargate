@@ -79,6 +79,54 @@ public sealed class AstronautDutyControllerTests : IDisposable
         Assert.Equal(["Squad Leader", "Mission Specialist"], saved!.AstronautDuties.Select(duty => duty.DutyTitle));
     }
 
+    [Theory]
+    [InlineData(0)]
+    [InlineData(14)]
+    // Tests DUTY-1.3
+    public async Task CreateAstronautDuty_WhenDutyIsRepeated_ReturnsConflict(int hoursToAdd)
+    {
+        // Arrange
+        await _client.PostAsJsonAsync("/Person", "Samantha Carter");
+        var startDate = new DateTime(1999, 08, 06);
+        await AddAstronautDuty("Samantha Carter", "Major", "Mission Specialist", startDate);
+
+        // Act
+        var response = await PostAstronautDuty("Samantha Carter", "Major", "Mission Specialist", startDate.AddHours(hoursToAdd));
+
+        // Assert
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+        var result = await response.Content.ReadFromJsonAsync<CreateAstronautDutyResult>();
+        Assert.Equal("Start date must be after current duty", result!.Message);
+
+        var saved = await _client.GetFromJsonAsync<GetAstronautDutiesByNameResult>("/AstronautDuty/Samantha%20Carter");
+        var duty = Assert.Single(saved!.AstronautDuties);
+        Assert.Null(duty.DutyEndDate);
+    }
+
+    [Fact]
+    // Tests DUTY-1.4
+    public async Task CreateAstronautDuty_WhenAnotherPersonHasSameDuty_ReturnsOk()
+    {
+        // Arrange
+        await _client.PostAsJsonAsync("/Person", "Samantha Carter");
+        await _client.PostAsJsonAsync("/Person", "Jonas Quinn");
+        var startDate = new DateTime(1999, 08, 06);
+        await AddAstronautDuty("Samantha Carter", "Major", "Mission Specialist", startDate);
+
+        // Act
+        var response = await PostAstronautDuty("Jonas Quinn", "Major", "Mission Specialist", startDate);
+
+        // Assert
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        foreach (var name in new[] { "Samantha Carter", "Jonas Quinn" })
+        {
+            var saved = await _client.GetFromJsonAsync<GetAstronautDutiesByNameResult>($"/AstronautDuty/{name}");
+            var duty = Assert.Single(saved!.AstronautDuties);
+            Assert.Equal("Mission Specialist", duty.DutyTitle);
+            Assert.Equal(startDate, duty.DutyStartDate);
+        }
+    }
+
     [Fact]
     // Tests DUTY-2.1
     public async Task GetAstronautDutiesByName_WhenPersonHasDuties_ReturnsDuties()
