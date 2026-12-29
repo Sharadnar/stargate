@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { GateStatus } from './gate-status';
+import { Water } from './water';
 
 /** Simple line marks for the inner ring, drawn in a box from -4 to 4. */
 const MARKS = [
@@ -21,6 +22,7 @@ const CHEVRON_COUNT = 9;
  */
 @Component({
   selector: 'app-gate',
+  imports: [Water],
   templateUrl: './gate.html',
   styleUrl: './gate.css',
   host: { 'aria-hidden': 'true', '[class]': 'state()' },
