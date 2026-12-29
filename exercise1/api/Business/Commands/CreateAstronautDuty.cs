@@ -29,10 +29,6 @@ namespace StargateAPI.Business.Commands
 
             if (person is null) throw new BadHttpRequestException("Bad Request");
 
-            var verifyNoPreviousDuty = _context.AstronautDuties.FirstOrDefault(z => z.DutyTitle == request.DutyTitle && z.DutyStartDate == request.DutyStartDate);
-
-            if (verifyNoPreviousDuty is not null) throw new BadHttpRequestException("Bad Request");
-
             return Task.CompletedTask;
         }
     }
@@ -43,22 +39,54 @@ namespace StargateAPI.Business.Commands
 
         public async Task<CreateAstronautDutyResult> Handle(CreateAstronautDuty request, CancellationToken cancellationToken)
         {
-
+            // Person
             var query = $"SELECT * FROM [Person] WHERE \'{request.Name}\' = Name";
-
             var person = await _context.Connection.QueryFirstOrDefaultAsync<Person>(query);
 
+            // Astronaut Duty
+            query = $"SELECT * FROM [AstronautDuty] WHERE {person.Id} = PersonId Order By DutyStartDate Desc";
+            var currentDuty = await _context.Connection.QueryFirstOrDefaultAsync<AstronautDuty>(query);
+
+            if (currentDuty != null)
+            {
+                if (currentDuty.DutyStartDate >= request.DutyStartDate.Date)
+                {
+                    return new CreateAstronautDutyResult()
+                    {
+                        Success = false,
+                        ResponseCode = (int)HttpStatusCode.Conflict,
+                        Message = "Start date must be after current duty"
+                    };
+                }
+                currentDuty.DutyEndDate = request.DutyStartDate.AddDays(-1).Date;
+                _context.AstronautDuties.Update(currentDuty);
+            }
+
+            var newAstronautDuty = new AstronautDuty()
+            {
+                PersonId = person.Id,
+                Rank = request.Rank,
+                DutyTitle = request.DutyTitle,
+                DutyStartDate = request.DutyStartDate.Date,
+                DutyEndDate = null
+            };
+
+            await _context.AstronautDuties.AddAsync(newAstronautDuty, cancellationToken);
+
+            // Astronaut Detail
             query = $"SELECT * FROM [AstronautDetail] WHERE {person.Id} = PersonId";
 
             var astronautDetail = await _context.Connection.QueryFirstOrDefaultAsync<AstronautDetail>(query);
 
             if (astronautDetail == null)
             {
-                astronautDetail = new AstronautDetail();
-                astronautDetail.PersonId = person.Id;
-                astronautDetail.CurrentDutyTitle = request.DutyTitle;
-                astronautDetail.CurrentRank = request.Rank;
-                astronautDetail.CareerStartDate = request.DutyStartDate.Date;
+                astronautDetail = new AstronautDetail
+                {
+                    PersonId = person.Id,
+                    CurrentDutyTitle = request.DutyTitle,
+                    CurrentRank = request.Rank,
+                    CareerStartDate = request.DutyStartDate.Date
+                };
                 if (request.DutyTitle == "RETIRED")
                 {
                     astronautDetail.CareerEndDate = request.DutyStartDate.Date;
@@ -78,28 +106,7 @@ namespace StargateAPI.Business.Commands
                 _context.AstronautDetails.Update(astronautDetail);
             }
 
-            query = $"SELECT * FROM [AstronautDuty] WHERE {person.Id} = PersonId Order By DutyStartDate Desc";
-
-            var astronautDuty = await _context.Connection.QueryFirstOrDefaultAsync<AstronautDuty>(query);
-
-            if (astronautDuty != null)
-            {
-                astronautDuty.DutyEndDate = request.DutyStartDate.AddDays(-1).Date;
-                _context.AstronautDuties.Update(astronautDuty);
-            }
-
-            var newAstronautDuty = new AstronautDuty()
-            {
-                PersonId = person.Id,
-                Rank = request.Rank,
-                DutyTitle = request.DutyTitle,
-                DutyStartDate = request.DutyStartDate.Date,
-                DutyEndDate = null
-            };
-
-            await _context.AstronautDuties.AddAsync(newAstronautDuty);
-
-            await _context.SaveChangesAsync();
+            await _context.SaveChangesAsync(cancellationToken);
 
             return new CreateAstronautDutyResult()
             {
