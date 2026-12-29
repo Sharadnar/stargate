@@ -1,9 +1,0 @@
-<form (submit)="$event.preventDefault(); submit()">
-  <label class="field">
-    Add a person
-    <input [formControl]="name" autocomplete="off" aria-describedby="add-person-error" />
-  </label>
-  <button [disabled]="saving()">{{ saving() ? 'Adding…' : 'Add person' }}</button>
-</form>
-<p id="add-person-error" class="error" role="alert">{{ error() }}</p>
-<p class="success" role="status">{{ success() }}</p>

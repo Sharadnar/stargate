@@ -216,7 +216,7 @@ Where each requirement comes from in the [original README](../exercise1/README.m
 | SAFE-1.1 | Task 3 | Partly: `AstronautDutyControllerTests.CreateAstronautDuty_WhenBodyIsUnreadable_ReturnsBadRequest`<br>`PersonControllerTests.CreatePerson_WhenBodyIsUnreadable_ReturnsBadRequest` |
 | SAFE-1.2 | Task 3 | Not yet |
 | SAFE-1.3 | Task 3 | Not yet |
-| SAFE-1.4 | Task 3 | `add-person-form.spec.ts`: refuses a blank name<br>`add-duty-form.spec.ts`: asks for missing details |
+| SAFE-1.4 | Task 3 | `add-person-dialog.spec.ts`: refuses a blank name<br>`add-person-dialog.spec.ts`: asks for the missing details of an astronaut before saving anything<br>`add-duty-form.spec.ts`: asks for missing details |
 | SAFE-1.5 | Task 3, Decision Q8 | Not yet |
 | SAFE-2.1 | Task 3 | Partly: `AstronautDutyControllerTests.GetAstronautDutiesByName_WhenPersonIsUnknown_ReturnsNotFound` |
 | SAFE-2.2 | Task 3 | Not yet |
@@ -230,7 +230,7 @@ Where each requirement comes from in the [original README](../exercise1/README.m
 |---|---|---|
 | UI-1.1 | UI 2 | Partly: `duty-timeline.spec.ts`: lists duties newest first and marks the current one |
 | UI-2.1 | UI 3 | Partly: `person-page.spec.ts`: doesn't show the previous person while the next one loads<br>`people-page.spec.ts`: shows that a retry is running, then its result |
-| UI-2.2 | UI 3 | `people-page.spec.ts`: shows that a retry is running, then its result<br>`add-duty-form.spec.ts`: saves a duty and confirms it<br>`add-duty-form.spec.ts`: shows the API's reason and keeps the details when it rejects a duty |
+| UI-2.2 | UI 3 | `people-page.spec.ts`: shows that a retry is running, then its result<br>`add-duty-form.spec.ts`: saves a duty and confirms it<br>`add-duty-form.spec.ts`: shows the API's reason and keeps the details when it rejects a duty<br>`add-person-dialog.spec.ts`: shows the API's reason and stays open when it rejects a name<br>`add-person-dialog.spec.ts`: adds the person only once when their duty is rejected and tried again |
 
 ### Not mapped to one requirement
 

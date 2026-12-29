@@ -4,6 +4,7 @@ import { provideRouter } from '@angular/router';
 import { Observable, Subject, of, throwError } from 'rxjs';
 import { Person } from '../core/models';
 import { StargateApi } from '../core/stargate-api';
+import { stubDialog } from '../../testing/stub-dialog';
 import { PeoplePage } from './people-page';
 
 const person = (personId: number, name: string): Person => ({
@@ -14,6 +15,12 @@ const person = (personId: number, name: string): Person => ({
   careerStartDate: null,
   careerEndDate: null,
 });
+
+const astronaut: Person = {
+  ...person(1, 'Samantha Carter'),
+  currentRank: 'Major',
+  currentDutyTitle: 'Mission Specialist',
+};
 
 const everyone = [person(1, 'Samantha Carter'), person(2, 'Daniel Jackson')];
 const unreachable = () => throwError(() => new HttpErrorResponse({ status: 0 }));
@@ -41,12 +48,20 @@ describe('PeoplePage', () => {
     input.dispatchEvent(new Event('input'));
   }
 
+  function chooseStatus(status: string): void {
+    const select = page.querySelector('select')!;
+    select.value = status;
+    select.dispatchEvent(new Event('change'));
+  }
+
   async function addSomeone(): Promise<void> {
-    type('app-add-person-form input', 'Jonas Quinn');
-    page.querySelector<HTMLButtonElement>('app-add-person-form button')!.click();
+    page.querySelector<HTMLButtonElement>('.title button')!.click();
+    type('[formControlName=name]', 'Jonas Quinn');
+    page.querySelector<HTMLButtonElement>('dialog [type=submit]')!.click();
     await fixture.whenStable();
   }
 
+  beforeAll(stubDialog);
   beforeEach(() => getPeople.mockReset().mockImplementation(() => of(everyone)));
 
   it('lists everyone by name, linked to their page', async () => {
@@ -55,15 +70,38 @@ describe('PeoplePage', () => {
     expect(page.querySelector('td a')!.getAttribute('href')).toBe('/people/Daniel%20Jackson');
   });
 
-  it('narrows the list as you search', async () => {
+  it.each([
+    ['name', 'CARTER'],
+    ['rank', 'major'],
+    ['duty', 'specialist'],
+  ])('searches by %s', async (_field, text) => {
+    getPeople.mockReturnValue(of([astronaut, person(2, 'Daniel Jackson')]));
     await show();
-    type('[type=search]', 'CARTER');
+    type('[type=search]', text);
     await fixture.whenStable();
     expect(names()).toEqual(['Samantha Carter']);
+  });
 
-    type('[type=search]', 'nobody');
+  it('filters by status', async () => {
+    getPeople.mockReturnValue(of([astronaut, person(2, 'Daniel Jackson')]));
+    await show();
+    chooseStatus('Not an astronaut');
     await fixture.whenStable();
-    expect(page.textContent).toContain('No one matches "nobody".');
+    expect(names()).toEqual(['Daniel Jackson']);
+  });
+
+  it('shows everyone again when the filters are cleared', async () => {
+    await show();
+    type('[type=search]', 'nobody');
+    chooseStatus('Retired');
+    await fixture.whenStable();
+    expect(page.textContent).toContain('No one matches these filters.');
+
+    page.querySelector<HTMLButtonElement>('.message button')!.click();
+    await fixture.whenStable();
+    expect(names()).toHaveLength(2);
+    expect(page.querySelector<HTMLInputElement>('[type=search]')!.value).toBe('');
+    expect(page.querySelector('select')!.value).toBe('');
   });
 
   it('says when there are no people', async () => {

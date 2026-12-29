@@ -3,11 +3,29 @@
   gap: 1.5rem;
 }
 
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* Kept on the page while empty, so screen readers announce the message when it appears. */
+.success:empty {
+  position: absolute;
+}
+
 .tools {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  align-items: start;
-  gap: 1rem 2rem;
+  grid-template-columns: 1fr 12rem;
+  gap: 1rem;
+}
+
+.message {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
 }
 
 table {
@@ -65,5 +83,9 @@ td a::after {
 @media (max-width: 40rem) {
   .optional {
     display: none;
+  }
+
+  .tools {
+    grid-template-columns: 1fr;
   }
 }

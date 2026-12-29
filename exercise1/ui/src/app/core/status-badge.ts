@@ -27,7 +27,7 @@ import { Person } from './models';
     }
 
     .retired {
-      border-color: transparent;
+      border-color: currentColor;
       background: var(--surface-raised);
       color: var(--muted);
     }

@@ -1,4 +1,9 @@
-<h1>People</h1>
+<div class="title">
+  <h1>People</h1>
+  <button type="button" (click)="savedName.set(''); addPerson.open()">Add person</button>
+</div>
+<app-add-person-dialog #addPerson (saved)="showSaved($event)" />
+<p class="success" role="status">{{ savedName() && savedName() + ' added.' }}</p>
 
 @if (latest(); as everyone) {
   @if (people.error()) {
@@ -13,10 +18,18 @@
 
   <div class="tools">
     <label class="field">
-      Find a person
-      <input type="search" #searchBox (input)="search.set(searchBox.value)" />
+      Search by name, rank or duty
+      <input type="search" #searchBox [value]="search()" (input)="search.set(searchBox.value)" />
     </label>
-    <app-add-person-form (added)="people.reload()" />
+    <label class="field">
+      Status
+      <select #statusBox [value]="status()" (change)="status.set(statusBox.value)">
+        <option value="">Any status</option>
+        @for (option of CAREER_STATUSES; track option) {
+          <option [value]="option">{{ option }}</option>
+        }
+      </select>
+    </label>
   </div>
 
   @if (matches().length) {
@@ -43,13 +56,14 @@
       </tbody>
     </table>
   } @else {
-    <p class="panel message">
+    <div class="panel message">
       @if (everyone.length) {
-        No one matches "{{ search() }}".
+        <p>No one matches these filters.</p>
+        <button type="button" class="secondary" (click)="clearFilters()">Clear filters</button>
       } @else {
-        No people yet. Add the first one above.
+        <p>No people yet. Use "Add person" to add the first one.</p>
       }
-    </p>
+    </div>
   }
 } @else if (people.error()) {
   <app-load-error
