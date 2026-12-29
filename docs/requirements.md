@@ -202,7 +202,7 @@ Where each requirement comes from in the [original README](../exercise1/README.m
 | DUTY-3.1 | Rule 4 | Not yet |
 | DUTY-3.2 | Rules 3 and 4 | Not yet |
 | DUTY-4.1 | Rule 5 | Not yet |
-| DUTY-4.2 | Rule 5, Decision Q1 | Not yet |
+| DUTY-4.2 | Rule 5, Decision Q1 | `AstronautDutyControllerTests.CreateAstronautDuty_WhenStartIsNotAfterCurrentDuty_ReturnsConflict`<br>`AstronautDutyControllerTests.CreateAstronautDuty_WhenStartIsDayAfterCurrentDuty_ReturnsOk` |
 | DUTY-5.1 | Rule 6 | Not yet |
 | DUTY-5.2 | Rule 7 | Not yet |
 | DUTY-5.3 | Decisions Q3 and Q4 | Not yet |

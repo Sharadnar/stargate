@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text;
+using StargateAPI.Business.Commands;
 using StargateAPI.Business.Queries;
 using StargateAPI.Tests.Support;
 
@@ -32,6 +33,50 @@ public sealed class AstronautDutyControllerTests : IDisposable
         var result = await _client.GetFromJsonAsync<GetPersonByNameResult>("/Person/Samantha%20Carter");
         Assert.Equal("Major", result!.Person!.CurrentRank);
         Assert.Equal("Mission Specialist", result.Person.CurrentDutyTitle);
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(0)]
+    // Tests DUTY-4.2
+    public async Task CreateAstronautDuty_WhenStartIsNotAfterCurrentDuty_ReturnsConflict(int daysToAdd)
+    {
+        // Arrange
+        await _client.PostAsJsonAsync("/Person", "Samantha Carter");
+        var previousStartDate = new DateTime(1999, 08, 06);
+        await AddAstronautDuty("Samantha Carter", "Major", "Mission Specialist", previousStartDate);
+
+        // Act
+        var response = await PostAstronautDuty("Samantha Carter", "Major", "Squad Leader", previousStartDate.AddDays(daysToAdd));
+
+        // Assert
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+        var result = await response.Content.ReadFromJsonAsync<CreateAstronautDutyResult>();
+        Assert.Equal("Start date must be after current duty", result!.Message);
+
+        var saved = await _client.GetFromJsonAsync<GetAstronautDutiesByNameResult>("/AstronautDuty/Samantha%20Carter");
+        var duty = Assert.Single(saved!.AstronautDuties);
+        Assert.Equal("Mission Specialist", duty.DutyTitle);
+        Assert.Null(duty.DutyEndDate);
+        Assert.Equal("Mission Specialist", saved.Person!.CurrentDutyTitle);
+    }
+
+    [Fact]
+    // Tests DUTY-4.2
+    public async Task CreateAstronautDuty_WhenStartIsDayAfterCurrentDuty_ReturnsOk()
+    {
+        // Arrange
+        await _client.PostAsJsonAsync("/Person", "Samantha Carter");
+        var previousStartDate = new DateTime(1999, 08, 06);
+        await AddAstronautDuty("Samantha Carter", "Major", "Mission Specialist", previousStartDate);
+
+        // Act
+        var response = await PostAstronautDuty("Samantha Carter", "Major", "Squad Leader", previousStartDate.AddDays(1));
+
+        // Assert
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var saved = await _client.GetFromJsonAsync<GetAstronautDutiesByNameResult>("/AstronautDuty/Samantha%20Carter");
+        Assert.Equal(["Squad Leader", "Mission Specialist"], saved!.AstronautDuties.Select(duty => duty.DutyTitle));
     }
 
     [Fact]
