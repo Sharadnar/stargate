@@ -25,18 +25,29 @@ public sealed class AstronautDutyControllerTests : IDisposable
     {
         await _client.PostAsJsonAsync("/Person", "Samantha Carter");
 
-        var created = await _client.PostAsJsonAsync("/AstronautDuty", new
-        {
-            name = "Samantha Carter",
-            rank = "Major",
-            dutyTitle = "Mission Specialist",
-            dutyStartDate = "1999-08-06"
-        });
+        var created = await PostAstronautDuty("Samantha Carter", "Major", "Mission Specialist", new DateTime(1999, 08, 06));
 
         Assert.Equal(HttpStatusCode.OK, created.StatusCode);
         var result = await _client.GetFromJsonAsync<GetPersonByNameResult>("/Person/Samantha%20Carter");
         Assert.Equal("Major", result!.Person!.CurrentRank);
         Assert.Equal("Mission Specialist", result.Person.CurrentDutyTitle);
+    }
+
+    [Fact]
+    // Tests DUTY-2.1
+    public async Task GetAstronautDutiesByName_WhenPersonHasDuties_ReturnsDuties()
+    {
+        // Arrange
+        await _client.PostAsJsonAsync("/Person", "Samantha Carter");
+        
+        await AddAstronautDuty("Samantha Carter", "Major", "Mission Specialist", new DateTime(1999, 08, 06));
+        await AddAstronautDuty("Samantha Carter", "Lieutenant Colonel", "Mission Specialist", new DateTime(2002, 01, 16));
+        await AddAstronautDuty("Samantha Carter", "Colonel", "Brigade Commander", new DateTime(2005, 04, 10));
+
+        // Act
+        var result = await _client.GetFromJsonAsync<GetAstronautDutiesByNameResult>("/AstronautDuty/Samantha%20Carter");
+        // Assert
+        Assert.Equal(["Colonel", "Lieutenant Colonel", "Major"], result!.AstronautDuties.Select(duty => duty.Rank));
     }
 
     [Theory]
@@ -49,5 +60,22 @@ public sealed class AstronautDutyControllerTests : IDisposable
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         Assert.Contains(reason, await response.Content.ReadAsStringAsync());
+    }
+    
+    private async Task AddAstronautDuty(string inputName, string inputRank, string inputDutyTitle, DateTime inputDutyStartDate)
+    {
+        var response = await PostAstronautDuty(inputName, inputRank, inputDutyTitle, inputDutyStartDate);
+        response.EnsureSuccessStatusCode();
+    }
+
+    private async Task<HttpResponseMessage> PostAstronautDuty(string inputName, string inputRank, string inputDutyTitle, DateTime inputDutyStartDate)
+    {
+        return await _client.PostAsJsonAsync("/AstronautDuty", new
+        {
+            name = inputName,
+            rank = inputRank,
+            dutyTitle = inputDutyTitle,
+            dutyStartDate = inputDutyStartDate
+        });
     }
 }
