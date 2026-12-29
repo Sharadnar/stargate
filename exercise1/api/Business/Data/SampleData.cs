@@ -48,6 +48,15 @@ namespace StargateAPI.Business.Data
             CreatePerson("Zoë Núñez-Šimková", ("Doctor", "Flight Surgeon", "2010-05-01")),
             CreatePerson("山田 太郎", ("Civilian", "Engineer", "2012-09-30")),
             CreatePerson("Wolfgang Amadeus Maximilian Bartholomew Featherstonehaugh-Cholmondeley of Saint-Barthélemy the Younger", ("Observer", "International Oversight Representative", "2008-01-15")),
+
+            // Easter eggs
+            CreatePerson("Teal'c", ("First Prime", "Palace Guard", "1995-10-27"), ("Jaffa Master", "Mission Specialist", "1997-08-01")),
+            CreatePerson("Thor", ("Supreme Commander", "Fleet Commander", "1998-01-30")),
+            CreatePerson("Major Tom", ("Major", "Capsule Pilot", "1969-07-11")),
+            CreatePerson("Henry Cavill", ("Captain", "Space Marine", "2022-12-16")),
+            CreatePerson("Spock", ("Lieutenant Commander", "Science Officer", "1966-09-08"), ("Captain", "Ambassador", "1991-11-04")),
+            CreatePerson("Buzz Lightyear", ("Captain", "Space Ranger", "1995-11-22")),
+            CreatePerson("HAL 9000", ("Computer", "Ship Systems", "1992-01-12"), ("Computer", "RETIRED", "2001-06-01")),
         ];
 
         /// <summary>Takes a career's duties, oldest first, and works out the end dates and astronaut detail.</summary>

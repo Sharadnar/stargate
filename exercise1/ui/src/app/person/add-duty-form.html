@@ -1,0 +1,29 @@
+<form class="panel" [formGroup]="form" (ngSubmit)="submit()">
+  <h2>Add a duty</h2>
+
+  <label class="check">
+    <input type="checkbox" formControlName="retiring" (change)="toggleRetiring()" />
+    This is a retirement
+  </label>
+
+  <label class="field">
+    Rank
+    <input formControlName="rank" autocomplete="off" />
+  </label>
+
+  <label class="field">
+    Duty title
+    <input formControlName="title" autocomplete="off" />
+  </label>
+
+  <label class="field">
+    Start date
+    <input type="date" formControlName="startDate" />
+  </label>
+
+  <p class="error" role="alert">{{ error() }}</p>
+  <div class="actions">
+    <button [disabled]="saving()">{{ saving() ? 'Saving…' : 'Add duty' }}</button>
+    <p class="success" role="status">{{ success() }}</p>
+  </div>
+</form>

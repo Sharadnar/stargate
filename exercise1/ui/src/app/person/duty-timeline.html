@@ -1,0 +1,22 @@
+<section class="panel">
+  <h2>Duty history</h2>
+
+  @if (!duties()) {
+    <p class="muted">The server didn't include this person's duty history.</p>
+  } @else {
+    <ol>
+      @for (duty of newestFirst(); track duty.id) {
+        <li [class.current]="!duty.dutyEndDate">
+          <strong>{{ duty.dutyTitle === RETIRED ? 'Retired' : duty.dutyTitle }}</strong>
+          <span>{{ duty.rank }}</span>
+          <span class="muted">
+            {{ duty.dutyStartDate | date: 'd MMM y' }} to
+            {{ duty.dutyEndDate ? (duty.dutyEndDate | date: 'd MMM y') : 'present' }}
+          </span>
+        </li>
+      } @empty {
+        <li class="muted">No duties recorded.</li>
+      }
+    </ol>
+  }
+</section>

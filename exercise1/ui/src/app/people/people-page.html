@@ -1,0 +1,80 @@
+<div class="title">
+  <h1>People</h1>
+  <button type="button" (click)="savedName.set(''); addPerson.open()">Add person</button>
+</div>
+<app-add-person-dialog #addPerson (saved)="showSaved($event)" />
+<p class="success" role="status">{{ savedName() && savedName() + ' added.' }}</p>
+
+@if (latest(); as everyone) {
+  @if (people.error()) {
+    <app-load-error
+      [error]="people.error()"
+      [retrying]="people.isLoading()"
+      (retry)="people.reload()"
+    >
+      This list may be out of date.
+    </app-load-error>
+  }
+
+  <div class="tools">
+    <label class="field">
+      Search by name, rank or duty
+      <input type="search" #searchBox [value]="search()" (input)="search.set(searchBox.value)" />
+    </label>
+    <label class="field">
+      Status
+      <select #statusBox [value]="status()" (change)="status.set(statusBox.value)">
+        <option value="">Any status</option>
+        @for (option of CAREER_STATUSES; track option) {
+          <option [value]="option">{{ option }}</option>
+        }
+      </select>
+    </label>
+  </div>
+
+  @if (matches().length) {
+    <table class="panel">
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col" class="optional">Rank</th>
+          <th scope="col" class="optional">Current duty</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (person of matches(); track person.personId) {
+          <tr>
+            <td>
+              <a [routerLink]="['/people', person.name]">{{ person.name }}</a>
+            </td>
+            <td class="optional">{{ person.currentRank }}</td>
+            <td class="optional">{{ person.currentDutyTitle }}</td>
+            <td><app-status-badge [person]="person" /></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <div class="panel message">
+      @if (everyone.length) {
+        <p>No one matches these filters.</p>
+        <button type="button" class="secondary" (click)="clearFilters()">Clear filters</button>
+      } @else {
+        <p>No people yet. Use "Add person" to add the first one.</p>
+      }
+    </div>
+  }
+} @else if (people.error()) {
+  <app-load-error
+    [error]="people.error()"
+    [retrying]="people.isLoading()"
+    (retry)="people.reload()"
+  />
+} @else {
+  <div class="loading" role="status">
+    <span class="visually-hidden">Loading people…</span>
+    <div class="skeleton tools-placeholder"></div>
+    <div class="skeleton table-placeholder"></div>
+  </div>
+}

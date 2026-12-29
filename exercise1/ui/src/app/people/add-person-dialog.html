@@ -1,0 +1,46 @@
+<dialog #dialog class="panel" aria-labelledby="add-person-title">
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <h2 id="add-person-title">Add a person</h2>
+
+    <label class="field">
+      Name
+      <input formControlName="name" autocomplete="off" />
+    </label>
+
+    @if (!personSaved()) {
+      <label class="check">
+        <input type="checkbox" formControlName="isAstronaut" (change)="toggleAstronaut()" />
+        Astronaut
+      </label>
+    }
+
+    @if (form.controls.isAstronaut.value) {
+      <ng-container formGroupName="duty">
+        <label class="field">
+          Rank
+          <input formControlName="rank" autocomplete="off" />
+        </label>
+
+        <label class="field">
+          Duty title
+          <input formControlName="title" autocomplete="off" />
+        </label>
+
+        <label class="field">
+          Start date
+          <input type="date" formControlName="startDate" />
+        </label>
+      </ng-container>
+    }
+
+    <p class="error" role="alert">{{ error() }}</p>
+    <div class="actions">
+      <button type="button" class="secondary" (click)="close()">
+        {{ personSaved() ? 'Close' : 'Cancel' }}
+      </button>
+      <button type="submit" [disabled]="saving()">
+        {{ saving() ? 'Saving…' : personSaved() ? 'Add duty' : 'Add person' }}
+      </button>
+    </div>
+  </form>
+</dialog>
